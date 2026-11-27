@@ -1,27 +1,32 @@
-from rest_framework import serializers
-from django.contrib.auth.models import User
-from .models import Category, Establishment, Promotion
 from django.contrib.auth import get_user_model
+from rest_framework import serializers
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 
+from .models import Category, Establishment, Promotion
+
 User = get_user_model()
+
 
 # Serializer para registrar novos usuários
 class RegisterSerializer(serializers.ModelSerializer):
     password = serializers.CharField(write_only=True)
-    role = serializers.ChoiceField(choices=[("cliente", "Cliente"), ("estabelecimento", "Estabelecimento")])
+    role = serializers.ChoiceField(
+        choices=[("cliente", "Cliente"), ("estabelecimento", "Estabelecimento")]
+    )
     establishment = serializers.DictField(required=False)
 
     class Meta:
         model = User
-        fields = ['username', 'password', 'role', 'establishment']
+        fields = ["username", "password", "role", "establishment"]
 
     def validate(self, attrs):
         role = attrs.get("role")
         establishment = attrs.get("establishment")
 
         if role == "estabelecimento" and not establishment:
-            raise serializers.ValidationError("Dados do estabelecimento são obrigatórios para role 'estabelecimento'.")
+            raise serializers.ValidationError(
+                "Dados do estabelecimento são obrigatórios para role 'estabelecimento'."
+            )
         return attrs
 
     def create(self, validated_data):
@@ -30,9 +35,7 @@ class RegisterSerializer(serializers.ModelSerializer):
 
         # cria o usuário
         user = User.objects.create_user(
-            username=validated_data['username'],
-            password=validated_data['password'],
-            role=role
+            username=validated_data["username"], password=validated_data["password"], role=role
         )
 
         # se for estabelecimento, cria o estabelecimento vinculado
@@ -53,20 +56,20 @@ class RegisterSerializer(serializers.ModelSerializer):
 class CategorySerializer(serializers.ModelSerializer):
     class Meta:
         model = Category
-        fields = ['id', 'name']
+        fields = ["id", "name"]
 
 
 # Serializer para estabelecimentos, incluindo categorias relacionadas
 class EstablishmentSerializer(serializers.ModelSerializer):
     categories = CategorySerializer(many=True, read_only=True)
     category_ids = serializers.PrimaryKeyRelatedField(
-         many=True, queryset=Category.objects.all(), source="categories", write_only=True
+        many=True, queryset=Category.objects.all(), source="categories", write_only=True
     )
 
     class Meta:
         model = Establishment
-        fields = ['id', 'name', 'phone_number', 'address', 'categories', 'category_ids', 'owner']
-        read_only_fields = ['owner']
+        fields = ["id", "name", "phone_number", "address", "categories", "category_ids", "owner"]
+        read_only_fields = ["owner"]
 
 
 # Serializer para promoções, incluindo nome do estabelecimento
@@ -75,27 +78,29 @@ class PromotionSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Promotion
-        fields = ['id', 'title', 'description', 'establishment', 'establishment_name', 'owner']
-        read_only_fields = ['owner']
+        fields = ["id", "title", "description", "establishment", "establishment_name", "owner"]
+        read_only_fields = ["owner"]
 
 
 # Serializer para usuários, incluindo estabelecimentos e promoções relacionados
 class UserSerializer(serializers.ModelSerializer):
     establishments = EstablishmentSerializer(many=True, read_only=True)
     promotions = PromotionSerializer(many=True, read_only=True)
-    
+
     class Meta:
         model = User
-        fields = ['id', 'username', 'establishments', 'promotions']
+        fields = ["id", "username", "establishments", "promotions"]
 
 
 # Serializer customizado para login JWT, adicionando o campo 'role' do usuário
 
+
 class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
     def validate(self, attrs):
         data = super().validate(attrs)
-        data['role'] = getattr(self.user, 'role', None)
+        data["role"] = getattr(self.user, "role", None)
         return data
+
 
 # Serializer que retorna as informações do usuário
 class MeDetailsSerializer(serializers.ModelSerializer):
@@ -115,7 +120,7 @@ class MeDetailsSerializer(serializers.ModelSerializer):
             "name": est.name,
             "address": est.address,
             "phone_number": est.phone_number,
-            "categories": list(est.categories.values_list("id", flat=True))
+            "categories": list(est.categories.values_list("id", flat=True)),
         }
 
     def get_promotions(self, user):
