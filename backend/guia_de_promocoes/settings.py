@@ -86,6 +86,8 @@ REST_FRAMEWORK = {
     ),
     # Secure by default: writes require authentication unless a view opts out explicitly.
     "DEFAULT_PERMISSION_CLASSES": ("rest_framework.permissions.IsAuthenticatedOrReadOnly",),
+    "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
+    "PAGE_SIZE": 20,
 }
 
 SIMPLE_JWT = {
