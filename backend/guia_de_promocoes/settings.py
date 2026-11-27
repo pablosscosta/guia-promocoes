@@ -33,6 +33,7 @@ INSTALLED_APPS = [
     "rest_framework_simplejwt.token_blacklist",
     "accounts",
     "catalog",
+    "region",
 ]
 
 MIDDLEWARE = [
@@ -101,8 +102,13 @@ SIMPLE_JWT = {
     "AUTH_HEADER_TYPES": ("Bearer",),
 }
 
-LANGUAGE_CODE = env.get_str("DJANGO_LANGUAGE_CODE", default="pt-br")
-TIME_ZONE = env.get_str("DJANGO_TIME_ZONE", default="UTC")
+# Region: what makes this deployment specific to one city. See region/conf.py.
+SITE_NAME = env.get_str("SITE_NAME", default="Guia de Promoções")
+REGION_NAME = env.get_str("REGION_NAME", default="Sua cidade")
+REGION_LOCALE = env.get_str("REGION_LOCALE", default="pt-BR")
+REGION_CURRENCY = env.get_str("REGION_CURRENCY", default="BRL")
+TIME_ZONE = env.get_str("REGION_TIME_ZONE", default="America/Sao_Paulo")
+LANGUAGE_CODE = REGION_LOCALE.lower()
 USE_I18N = True
 USE_TZ = True
 
