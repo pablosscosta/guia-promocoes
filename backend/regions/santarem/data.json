@@ -1,0 +1,288 @@
+{
+  "neighborhoods": [
+    "Centro",
+    "Aldeia",
+    "Prainha",
+    "Fátima",
+    "Aparecida",
+    "Liberdade",
+    "Laguinho",
+    "Mapiri",
+    "Salé",
+    "Alter do Chão"
+  ],
+  "categories": [
+    "Bares",
+    "Restaurantes",
+    "Comida regional",
+    "Açaí e sorvetes",
+    "Cafés e padarias",
+    "Pizzarias",
+    "Lanches"
+  ],
+  "establishments": [
+    {
+      "owner": { "username": "demo-mare-mansa", "email": "mare-mansa@demo.example.com" },
+      "name": "Maré Mansa Bar",
+      "description": "Bar na orla com vista para o rio, música ao vivo nos fins de semana.",
+      "address": "Av. Tapajós, s/n (orla)",
+      "neighborhood": "Centro",
+      "categories": ["Bares"],
+      "promotions": [
+        {
+          "title": "Happy hour na orla",
+          "description": "Chope em dobro das 17h às 20h.",
+          "regular_price": "24.00",
+          "promo_price": "12.00",
+          "weekdays": [3, 4],
+          "starts_offset_days": -20
+        },
+        {
+          "title": "Porção de bolinho de piracuí",
+          "description": "Porção com 12 unidades.",
+          "regular_price": "38.00",
+          "promo_price": "29.90",
+          "weekdays": [5, 6],
+          "starts_offset_days": -20
+        }
+      ]
+    },
+    {
+      "owner": { "username": "demo-rio-limpo", "email": "rio-limpo@demo.example.com" },
+      "name": "Peixaria Rio Limpo",
+      "description": "Peixes da região na brasa e na caldeirada.",
+      "address": "Travessa do Porto, s/n",
+      "neighborhood": "Aldeia",
+      "categories": ["Restaurantes", "Comida regional"],
+      "promotions": [
+        {
+          "title": "Tucunaré na brasa para dois",
+          "description": "Acompanha arroz, farofa e vinagrete.",
+          "regular_price": "119.90",
+          "promo_price": "89.90",
+          "weekdays": [6],
+          "starts_offset_days": -30
+        },
+        {
+          "title": "Caldeirada de quarta",
+          "regular_price": "65.00",
+          "promo_price": "52.00",
+          "weekdays": [2],
+          "starts_offset_days": -10,
+          "ends_offset_days": 45
+        }
+      ]
+    },
+    {
+      "owner": { "username": "demo-esquina-verde", "email": "esquina-verde@demo.example.com" },
+      "name": "Tacacá da Esquina Verde",
+      "description": "Tacacá, maniçoba e vatapá servidos no fim da tarde.",
+      "address": "Rua das Mangueiras, s/n",
+      "neighborhood": "Prainha",
+      "categories": ["Comida regional", "Lanches"],
+      "promotions": [
+        {
+          "title": "Tacacá + suco de cupuaçu",
+          "regular_price": "28.00",
+          "promo_price": "22.00",
+          "weekdays": [0, 1, 2, 3, 4],
+          "starts_offset_days": -60
+        },
+        {
+          "title": "Maniçoba de sábado",
+          "description": "Prato individual, enquanto durar.",
+          "promo_price": "35.00",
+          "weekdays": [5],
+          "starts_offset_days": -15
+        }
+      ]
+    },
+    {
+      "owner": { "username": "demo-acai-roxo", "email": "acai-roxo@demo.example.com" },
+      "name": "Cantinho do Açaí Roxo",
+      "description": "Açaí batido na hora, com peixe frito ou com granola.",
+      "address": "Rua do Comércio Velho, s/n",
+      "neighborhood": "Fátima",
+      "categories": ["Açaí e sorvetes"],
+      "promotions": [
+        {
+          "title": "Açaí com peixe frito",
+          "description": "Meio litro de açaí com filé de pescada frita.",
+          "regular_price": "42.00",
+          "promo_price": "34.90",
+          "weekdays": [0, 1, 2, 3, 4, 5, 6],
+          "starts_offset_days": -45
+        },
+        {
+          "title": "Tigela de 500 ml às terças",
+          "regular_price": "26.00",
+          "promo_price": "19.90",
+          "weekdays": [1],
+          "starts_offset_days": -45
+        }
+      ]
+    },
+    {
+      "owner": { "username": "demo-forno-de-barro", "email": "forno-de-barro@demo.example.com" },
+      "name": "Pizzaria Forno de Barro",
+      "description": "Pizzas em forno a lenha, com sabores regionais.",
+      "address": "Avenida das Palmeiras, s/n",
+      "neighborhood": "Aparecida",
+      "categories": ["Pizzarias"],
+      "promotions": [
+        {
+          "title": "Pizza grande de jambu com camarão",
+          "regular_price": "89.00",
+          "promo_price": "69.90",
+          "weekdays": [1, 2],
+          "starts_offset_days": -12
+        },
+        {
+          "title": "Rodízio de domingo",
+          "regular_price": "64.90",
+          "promo_price": "54.90",
+          "weekdays": [6],
+          "starts_offset_days": 5
+        }
+      ]
+    },
+    {
+      "owner": { "username": "demo-cafe-sumauma", "email": "cafe-sumauma@demo.example.com" },
+      "name": "Café Sumaúma",
+      "description": "Cafés especiais, tapiocas e bolos caseiros.",
+      "address": "Rua da Matriz, s/n",
+      "neighborhood": "Centro",
+      "categories": ["Cafés e padarias"],
+      "promotions": [
+        {
+          "title": "Café da manhã completo",
+          "description": "Café, suco, tapioca de queijo coalho e fatia de bolo.",
+          "regular_price": "36.00",
+          "promo_price": "27.90",
+          "weekdays": [0, 1, 2, 3, 4],
+          "starts_offset_days": -30
+        }
+      ]
+    },
+    {
+      "owner": { "username": "demo-pao-da-aldeia", "email": "pao-da-aldeia@demo.example.com" },
+      "name": "Padaria Pão da Aldeia",
+      "description": "Pães de fabricação própria desde cedo.",
+      "address": "Rua do Forno, s/n",
+      "neighborhood": "Aldeia",
+      "categories": ["Cafés e padarias", "Lanches"],
+      "promotions": [
+        {
+          "title": "Pão francês no fim da tarde",
+          "description": "Quilo do pão francês com desconto depois das 17h.",
+          "regular_price": "18.00",
+          "promo_price": "13.50",
+          "weekdays": [0, 1, 2, 3, 4, 5],
+          "starts_offset_days": -90
+        },
+        {
+          "title": "Mingau de milho de domingo",
+          "promo_price": "8.00",
+          "weekdays": [6],
+          "starts_offset_days": -90,
+          "is_active": false
+        }
+      ]
+    },
+    {
+      "owner": { "username": "demo-cupuacu-gelado", "email": "cupuacu-gelado@demo.example.com" },
+      "name": "Sorveteria Cupuaçu Gelado",
+      "description": "Sorvetes de frutas da Amazônia: cupuaçu, bacuri, taperebá e tucumã.",
+      "address": "Travessa das Flores, s/n",
+      "neighborhood": "Liberdade",
+      "categories": ["Açaí e sorvetes"],
+      "promotions": [
+        {
+          "title": "Segunda bola grátis",
+          "description": "Na compra de uma casquinha, a segunda bola sai de graça.",
+          "weekdays": [0, 1, 2],
+          "starts_offset_days": -5,
+          "ends_offset_days": 25
+        }
+      ]
+    },
+    {
+      "owner": { "username": "demo-burger-do-porto", "email": "burger-do-porto@demo.example.com" },
+      "name": "Burger do Porto",
+      "description": "Hambúrgueres artesanais e batata rústica.",
+      "address": "Rua dos Pescadores, s/n",
+      "neighborhood": "Laguinho",
+      "categories": ["Lanches"],
+      "promotions": [
+        {
+          "title": "Combo da quinta",
+          "description": "Hambúrguer, batata e refrigerante.",
+          "regular_price": "45.00",
+          "promo_price": "34.90",
+          "weekdays": [3],
+          "starts_offset_days": -14
+        }
+      ]
+    },
+    {
+      "owner": { "username": "demo-espetinho-mapiri", "email": "espetinho-mapiri@demo.example.com" },
+      "name": "Espetinho do Mapiri",
+      "description": "Espetinhos na brasa e cerveja gelada na calçada.",
+      "address": "Rua do Campo, s/n",
+      "neighborhood": "Mapiri",
+      "categories": ["Bares", "Lanches"],
+      "promotions": [
+        {
+          "title": "Três espetinhos por um preço",
+          "regular_price": "27.00",
+          "promo_price": "20.00",
+          "weekdays": [4, 5],
+          "starts_offset_days": -25
+        }
+      ]
+    },
+    {
+      "owner": { "username": "demo-sabor-do-sale", "email": "sabor-do-sale@demo.example.com" },
+      "name": "Restaurante Sabor do Salé",
+      "description": "Comida caseira no almoço, servida no prato feito ou no quilo.",
+      "address": "Avenida Central do Salé, s/n",
+      "neighborhood": "Salé",
+      "categories": ["Restaurantes"],
+      "promotions": [
+        {
+          "title": "Prato feito do dia",
+          "description": "Arroz, feijão, salada e a mistura do dia.",
+          "promo_price": "22.00",
+          "weekdays": [0, 1, 2, 3, 4],
+          "starts_offset_days": -60
+        }
+      ]
+    },
+    {
+      "owner": { "username": "demo-areia-branca", "email": "areia-branca@demo.example.com" },
+      "name": "Quiosque Areia Branca",
+      "description": "Quiosque à beira da praia, com petiscos e drinques de frutas regionais.",
+      "address": "Beira da praia, s/n",
+      "neighborhood": "Alter do Chão",
+      "categories": ["Bares", "Comida regional"],
+      "promotions": [
+        {
+          "title": "Caipirinha de cupuaçu em dobro",
+          "regular_price": "30.00",
+          "promo_price": "18.00",
+          "weekdays": [5, 6],
+          "starts_offset_days": -30
+        },
+        {
+          "title": "Isca de pirarucu",
+          "description": "Porção para compartilhar.",
+          "regular_price": "68.00",
+          "promo_price": "54.00",
+          "weekdays": [4, 5, 6],
+          "starts_offset_days": -30,
+          "ends_offset_days": 60
+        }
+      ]
+    }
+  ]
+}
