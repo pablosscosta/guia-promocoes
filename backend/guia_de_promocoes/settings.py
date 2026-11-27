@@ -30,7 +30,8 @@ INSTALLED_APPS = [
     "corsheaders",
     "rest_framework",
     "rest_framework_simplejwt",
-    "core",
+    "accounts",
+    "catalog",
 ]
 
 MIDDLEWARE = [
@@ -70,7 +71,7 @@ DATABASES = {
     }
 }
 
-AUTH_USER_MODEL = "core.User"
+AUTH_USER_MODEL = "accounts.User"
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
