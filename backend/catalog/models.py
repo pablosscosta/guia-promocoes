@@ -17,6 +17,11 @@ WEEKDAY_FIELDS = ("monday", "tuesday", "wednesday", "thursday", "friday", "satur
 WEEKDAY_LABELS = ("segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo")
 
 
+def is_weekday_number(value: object) -> bool:
+    """Python weekday numbers: 0 = Monday ... 6 = Sunday (bool is not accepted as int)."""
+    return isinstance(value, int) and not isinstance(value, bool) and 0 <= value <= 6
+
+
 class Category(AutoSlugModel):
     name = models.CharField("nome", max_length=50, unique=True)
     slug = models.SlugField(max_length=60, unique=True, blank=True)

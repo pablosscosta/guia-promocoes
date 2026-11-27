@@ -5,7 +5,14 @@ from typing import Any
 from django.utils import timezone
 from rest_framework import serializers
 
-from catalog.models import WEEKDAY_FIELDS, Category, Establishment, Neighborhood, Promotion
+from catalog.models import (
+    WEEKDAY_FIELDS,
+    Category,
+    Establishment,
+    Neighborhood,
+    Promotion,
+    is_weekday_number,
+)
 
 
 def _current_value(
@@ -104,15 +111,11 @@ class WeekdaysField(serializers.Field):
         return value.weekdays
 
     def to_internal_value(self, data: Any) -> dict[str, bool]:
-        if not isinstance(data, list) or not all(_is_weekday(day) for day in data):
+        if not isinstance(data, list) or not all(is_weekday_number(day) for day in data):
             self.fail("invalid")
         if not data:
             self.fail("empty")
         return {field: index in data for index, field in enumerate(WEEKDAY_FIELDS)}
-
-
-def _is_weekday(value: Any) -> bool:
-    return isinstance(value, int) and not isinstance(value, bool) and 0 <= value <= 6
 
 
 class EstablishmentSummarySerializer(serializers.ModelSerializer):
