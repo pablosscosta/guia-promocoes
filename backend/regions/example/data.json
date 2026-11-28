@@ -1,0 +1,48 @@
+{
+  "neighborhoods": ["Centro", "Bairro Norte", "Bairro Sul"],
+  "categories": ["Bares", "Restaurantes", "Cafés"],
+  "establishments": [
+    {
+      "owner": { "username": "exemplo-bar", "email": "bar@example.com" },
+      "name": "Bar Exemplo",
+      "description": "Estabelecimento de demonstração do formato do pacote.",
+      "address": "Rua Exemplo, s/n",
+      "neighborhood": "Centro",
+      "categories": ["Bares"],
+      "promotions": [
+        {
+          "title": "Happy hour",
+          "description": "Segunda bebida pela metade do preço.",
+          "regular_price": "16.00",
+          "promo_price": "12.00",
+          "weekdays": [3, 4],
+          "starts_offset_days": -7
+        }
+      ]
+    },
+    {
+      "owner": { "username": "exemplo-restaurante", "email": "restaurante@example.com" },
+      "name": "Restaurante Exemplo",
+      "address": "Avenida Exemplo, s/n",
+      "neighborhood": "Bairro Norte",
+      "categories": ["Restaurantes"],
+      "promotions": [
+        {
+          "title": "Prato do dia",
+          "promo_price": "29.90",
+          "weekdays": [0, 1, 2, 3, 4],
+          "starts_offset_days": -30,
+          "ends_offset_days": 30
+        }
+      ]
+    },
+    {
+      "owner": { "username": "exemplo-cafe", "email": "cafe@example.com" },
+      "name": "Café Exemplo",
+      "address": "Praça Exemplo, s/n",
+      "neighborhood": "Bairro Sul",
+      "categories": ["Cafés"],
+      "promotions": []
+    }
+  ]
+}
