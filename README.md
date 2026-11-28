@@ -131,10 +131,10 @@ cd backend && pytest
 cd frontend && npm test
 ```
 
-- **Backend (149 testes):** regras dos modelos e constraints do banco; permissões (anônimo, lojista, staff) e isolamento entre estabelecimentos; cadastro atômico, rotação e revogação de tokens e limite de tentativas; filtros, paginação e limite de queries por listagem; busca sem acentos; carga de pacotes, com um teste que valida **todos** os pacotes em `regions/`.
-- **Frontend (52 testes):** fluxos do usuário com a API simulada pelo MSW: filtros pela URL, login com retorno à página pedida, cadastro com erros nos campos, criação, edição e exclusão no painel, renovação de token compartilhada entre requisições, e formatação por região (inclusive em outra moeda e idioma).
+- **Backend:** regras dos modelos e constraints do banco; permissões (anônimo, lojista, staff) e isolamento entre estabelecimentos; cadastro atômico, rotação e revogação de tokens e limite de tentativas; filtros, paginação (inclusive página fora do intervalo) e limite de queries por listagem; busca sem acentos; carga de pacotes, com um teste que valida **todos** os pacotes em `regions/`.
+- **Frontend:** fluxos do usuário com a API simulada pelo MSW: filtros pela URL, login com retorno à página pedida, cadastro com erros nos campos, criação, edição e exclusão no painel, renovação de token compartilhada entre requisições, e formatação por região (inclusive em outra moeda e idioma).
 
-O CI roda lint, formatação, checks do Django, migrações pendentes, testes e build a cada PR.
+No GitHub Actions, cada PR que altera o backend roda lint, formatação, checks do Django, migrações pendentes e testes; cada PR que altera o frontend roda formatação, lint, testes e build (com checagem de tipos). PRs só de documentação não disparam o CI.
 
 ## Decisões e aprendizados
 
