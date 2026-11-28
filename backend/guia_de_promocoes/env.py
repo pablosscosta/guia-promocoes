@@ -44,6 +44,22 @@ def get_int(name: str, default: int) -> int:
         ) from error
 
 
+def get_optional_coordinates(name: str) -> tuple[float, float] | None:
+    """ "latitude,longitude" in decimal degrees, e.g. "-2.4431,-54.7083"; unset means None."""
+    raw = os.environ.get(name, "").strip()
+    if raw == "":
+        return None
+    try:
+        latitude, longitude = (float(part) for part in raw.split(","))
+    except ValueError as error:
+        raise ImproperlyConfigured(
+            f"Environment variable {name} must be 'latitude,longitude', got {raw!r}."
+        ) from error
+    if not (-90 <= latitude <= 90 and -180 <= longitude <= 180):
+        raise ImproperlyConfigured(f"Environment variable {name} is out of range: {raw!r}.")
+    return latitude, longitude
+
+
 def get_list(name: str, default: list[str]) -> list[str]:
     raw = os.environ.get(name)
     if raw is None:

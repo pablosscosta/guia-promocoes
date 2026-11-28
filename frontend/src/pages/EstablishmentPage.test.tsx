@@ -29,9 +29,74 @@ describe("EstablishmentPage", () => {
     expect(establishmentFilter).toBe("bar-da-orla");
   });
 
+  it("reserves the space of the storefront photo", async () => {
+    const { container } = renderApp("/estabelecimentos/bar-da-orla");
+
+    await screen.findByRole("heading", { level: 1, name: "Bar da Orla" });
+
+    expect(container.querySelector("header [data-placeholder]")).toHaveAttribute(
+      "data-placeholder",
+      "Imagem do estabelecimento",
+    );
+  });
+
   it("tells when the establishment does not exist", async () => {
     renderApp("/estabelecimentos/nao-existe");
 
     expect(await screen.findByText("Estabelecimento não encontrado.")).toBeInTheDocument();
+  });
+});
+
+describe("establishment map", () => {
+  function useRegionWithCenter() {
+    server.use(
+      http.get(url("/config/"), () =>
+        HttpResponse.json({
+          ...fixtures.region,
+          map_center: { latitude: -2.4431, longitude: -54.7083 },
+        }),
+      ),
+    );
+  }
+
+  it("is not shown without coordinates or a region center", async () => {
+    renderApp("/estabelecimentos/bar-da-orla");
+
+    await screen.findByRole("heading", { level: 1, name: "Bar da Orla" });
+
+    expect(screen.queryByRole("heading", { name: "Localização" })).not.toBeInTheDocument();
+  });
+
+  it("falls back to the region center and says the location is illustrative", async () => {
+    useRegionWithCenter();
+
+    renderApp("/estabelecimentos/bar-da-orla");
+
+    const map = await screen.findByTitle("Mapa da localização de Bar da Orla");
+    expect(map.getAttribute("src")).toContain("marker=-2.443100,-54.708300");
+    expect(screen.getByText(/Localização ilustrativa/)).toHaveTextContent("Cidade Teste");
+    expect(screen.getByRole("link", { name: "Ver mapa maior" })).toHaveAttribute(
+      "target",
+      "_blank",
+    );
+  });
+
+  it("uses the establishment's own coordinates without the notice", async () => {
+    useRegionWithCenter();
+    server.use(
+      http.get(url("/establishments/:slug/"), () =>
+        HttpResponse.json({
+          ...fixtures.establishment,
+          latitude: "-2.420000",
+          longitude: "-54.700000",
+        }),
+      ),
+    );
+
+    renderApp("/estabelecimentos/bar-da-orla");
+
+    const map = await screen.findByTitle("Mapa da localização de Bar da Orla");
+    expect(map.getAttribute("src")).toContain("marker=-2.420000,-54.700000");
+    expect(screen.queryByText(/Localização ilustrativa/)).not.toBeInTheDocument();
   });
 });

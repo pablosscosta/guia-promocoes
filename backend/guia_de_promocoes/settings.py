@@ -109,6 +109,8 @@ REGION_LOCALE = env.get_str("REGION_LOCALE", default="pt-BR")
 REGION_CURRENCY = env.get_str("REGION_CURRENCY", default="BRL")
 # Banner shown by the frontend, e.g. to flag fictitious demo data. Empty hides it.
 REGION_DEMO_NOTICE = env.get_optional_str("REGION_DEMO_NOTICE")
+# Fallback map point for establishments without coordinates (e.g. the city center).
+REGION_MAP_CENTER = env.get_optional_coordinates("REGION_MAP_CENTER")
 TIME_ZONE = env.get_str("REGION_TIME_ZONE", default="America/Sao_Paulo")
 LANGUAGE_CODE = REGION_LOCALE.lower()
 USE_I18N = True

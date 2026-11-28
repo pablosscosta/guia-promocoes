@@ -95,6 +95,17 @@ describe("PromotionsPage", () => {
     expect(queries.map((query) => query.get("page"))).toEqual(["99", "1"]);
   });
 
+  it("reserves the space of the dish photo on each card", async () => {
+    renderApp("/promocoes");
+
+    const card = (await screen.findByRole("heading", { name: "Happy hour" })).closest("article");
+
+    expect(card?.querySelector("[data-placeholder]")).toHaveAttribute(
+      "data-placeholder",
+      "Imagem do produto",
+    );
+  });
+
   it("explains an empty result", async () => {
     server.use(http.get(url("/promotions/"), () => HttpResponse.json(fixtures.page([]))));
 

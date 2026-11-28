@@ -12,7 +12,10 @@ REGION_LOCALE=pt-BR
 REGION_CURRENCY=BRL
 REGION_TIME_ZONE=America/Santarem
 REGION_DEMO_NOTICE=Demonstração com dados fictícios: estabelecimentos e promoções não são reais.
+REGION_MAP_CENTER=-2.4188,-54.7084
 ```
+
+Como os estabelecimentos são fictícios, o pacote não tem coordenadas: a página de cada um mostra o mapa na Praça Barão de Santarém (Praça São Sebastião), uma praça pública no centro, perto da orla, com um aviso de que a localização é ilustrativa. As coordenadas vêm do OpenStreetMap.
 
 O site aparece como "Guia de Promoções - Santarém": o nome do produto (`SITE_NAME`, padrão "Guia de Promoções") seguido da região.
 
