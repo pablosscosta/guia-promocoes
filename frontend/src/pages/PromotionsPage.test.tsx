@@ -72,6 +72,28 @@ describe("PromotionsPage", () => {
     expect(card).toHaveTextContent("Até dom., 24/01/2027");
   });
 
+  it("follows the page the API actually served", async () => {
+    const queries: URLSearchParams[] = [];
+    server.use(
+      http.get(url("/promotions/"), ({ request }) => {
+        queries.push(new URL(request.url).searchParams);
+        return HttpResponse.json({
+          ...fixtures.page([fixtures.promotion]),
+          page: 2,
+          total_pages: 2,
+        });
+      }),
+    );
+    const { user, router } = renderApp("/promocoes?pagina=99");
+
+    expect(await screen.findByText("Página 2 de 2")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Próxima" })).toBeDisabled();
+    await user.click(screen.getByRole("button", { name: "Anterior" }));
+
+    expect(router.state.location.search).toBe("?pagina=1");
+    expect(queries.map((query) => query.get("page"))).toEqual(["99", "1"]);
+  });
+
   it("explains an empty result", async () => {
     server.use(http.get(url("/promotions/"), () => HttpResponse.json(fixtures.page([]))));
 

@@ -64,6 +64,9 @@ export interface MerchantPromotion extends PromotionFields {
 
 export interface Page<T> {
   count: number;
+  /** Page actually served: an out-of-range request gets the nearest valid page. */
+  page: number;
+  total_pages: number;
   next: string | null;
   previous: string | null;
   results: T[];

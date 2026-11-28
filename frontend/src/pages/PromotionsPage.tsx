@@ -42,7 +42,11 @@ export function PromotionsPage() {
               </li>
             ))}
           </ul>
-          <Pagination page={params.page} count={promotions.data.count} onChange={setPage} />
+          <Pagination
+            page={promotions.data.page}
+            totalPages={promotions.data.total_pages}
+            onChange={setPage}
+          />
         </>
       )}
     </>

@@ -40,7 +40,11 @@ export function EstablishmentsPage() {
               </li>
             ))}
           </ul>
-          <Pagination page={params.page} count={establishments.data.count} onChange={setPage} />
+          <Pagination
+            page={establishments.data.page}
+            totalPages={establishments.data.total_pages}
+            onChange={setPage}
+          />
         </>
       )}
     </>

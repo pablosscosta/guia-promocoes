@@ -80,7 +80,11 @@ export function DashboardPage() {
                 </li>
               ))}
             </ul>
-            <Pagination page={page} count={promotions.data.count} onChange={setPage} />
+            <Pagination
+              page={promotions.data.page}
+              totalPages={promotions.data.total_pages}
+              onChange={setPage}
+            />
           </>
         )}
       </section>

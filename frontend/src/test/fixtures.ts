@@ -77,5 +77,5 @@ export const me: Me = {
 };
 
 export function page<T>(results: T[]): Page<T> {
-  return { count: results.length, next: null, previous: null, results };
+  return { count: results.length, page: 1, total_pages: 1, next: null, previous: null, results };
 }

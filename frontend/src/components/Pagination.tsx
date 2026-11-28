@@ -1,17 +1,14 @@
 import { messages } from "../i18n/messages";
 
-/** Must match the backend's PAGE_SIZE. */
-export const PAGE_SIZE = 20;
-
 interface PaginationProps {
+  /** Both come from the API response, so the page size is defined only in the backend. */
   page: number;
-  count: number;
+  totalPages: number;
   onChange: (page: number) => void;
 }
 
-export function Pagination({ page, count, onChange }: PaginationProps) {
-  const totalPages = Math.max(1, Math.ceil(count / PAGE_SIZE));
-  if (totalPages === 1) {
+export function Pagination({ page, totalPages, onChange }: PaginationProps) {
+  if (totalPages <= 1) {
     return null;
   }
 
