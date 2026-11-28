@@ -2,7 +2,9 @@
 
 import os
 
-os.environ.setdefault("DJANGO_SECRET_KEY", "insecure-key-for-tests-only")
+os.environ.setdefault(
+    "DJANGO_SECRET_KEY", "insecure-key-for-tests-only-padded-to-pass-hmac-length-checks"
+)
 
 from guia_de_promocoes.settings import *  # noqa: F403
 

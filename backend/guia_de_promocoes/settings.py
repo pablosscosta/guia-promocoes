@@ -30,7 +30,10 @@ INSTALLED_APPS = [
     "corsheaders",
     "rest_framework",
     "rest_framework_simplejwt",
-    "core",
+    "rest_framework_simplejwt.token_blacklist",
+    "accounts",
+    "catalog",
+    "region",
 ]
 
 MIDDLEWARE = [
@@ -70,7 +73,7 @@ DATABASES = {
     }
 }
 
-AUTH_USER_MODEL = "core.User"
+AUTH_USER_MODEL = "accounts.User"
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
@@ -85,16 +88,27 @@ REST_FRAMEWORK = {
     ),
     # Secure by default: writes require authentication unless a view opts out explicitly.
     "DEFAULT_PERMISSION_CLASSES": ("rest_framework.permissions.IsAuthenticatedOrReadOnly",),
+    "DEFAULT_PAGINATION_CLASS": "catalog.pagination.PagePagination",
+    "PAGE_SIZE": 20,
+    # Login and sign-up are rate limited to slow down brute force and spam accounts.
+    "DEFAULT_THROTTLE_RATES": {"auth": env.get_str("AUTH_THROTTLE_RATE", default="10/minute")},
 }
 
 SIMPLE_JWT = {
-    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=env.get_int("JWT_ACCESS_MINUTES", default=60)),
+    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=env.get_int("JWT_ACCESS_MINUTES", default=15)),
     "REFRESH_TOKEN_LIFETIME": timedelta(days=env.get_int("JWT_REFRESH_DAYS", default=7)),
+    "ROTATE_REFRESH_TOKENS": True,
+    "BLACKLIST_AFTER_ROTATION": True,
     "AUTH_HEADER_TYPES": ("Bearer",),
 }
 
-LANGUAGE_CODE = env.get_str("DJANGO_LANGUAGE_CODE", default="pt-br")
-TIME_ZONE = env.get_str("DJANGO_TIME_ZONE", default="UTC")
+# Region: what makes this deployment specific to one city. See region/conf.py.
+SITE_NAME = env.get_str("SITE_NAME", default="Guia de Promoções")
+REGION_NAME = env.get_str("REGION_NAME", default="Sua cidade")
+REGION_LOCALE = env.get_str("REGION_LOCALE", default="pt-BR")
+REGION_CURRENCY = env.get_str("REGION_CURRENCY", default="BRL")
+TIME_ZONE = env.get_str("REGION_TIME_ZONE", default="America/Sao_Paulo")
+LANGUAGE_CODE = REGION_LOCALE.lower()
 USE_I18N = True
 USE_TZ = True
 
