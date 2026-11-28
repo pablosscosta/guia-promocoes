@@ -6,16 +6,19 @@ from datetime import date
 from functools import reduce
 
 from django.conf import settings
+from django.core.exceptions import ValidationError
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.db.models import F, Q
 from django.utils import timezone
 
+from catalog.schedule import has_valid_day
 from catalog.search import search_text
 from catalog.slugs import AutoSlugModel
 
 WEEKDAY_FIELDS = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
 WEEKDAY_LABELS = ("segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo")
+NO_VALID_DAY_MESSAGE = "O período escolhido não inclui nenhum dos dias da semana marcados."
 
 
 def is_weekday_number(value: object) -> bool:
@@ -210,6 +213,10 @@ class Promotion(models.Model):
         self.search_text = self.build_search_text(self.establishment.name)
         _include_search_text(kwargs)
         super().save(*args, **kwargs)
+
+    def clean(self) -> None:
+        if not has_valid_day(self.starts_on, self.ends_on, self.weekdays):
+            raise ValidationError(NO_VALID_DAY_MESSAGE)
 
     def build_search_text(self, establishment_name: str) -> str:
         return search_text(self.title, self.description, establishment_name)

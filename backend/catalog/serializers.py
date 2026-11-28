@@ -6,6 +6,7 @@ from django.utils import timezone
 from rest_framework import serializers
 
 from catalog.models import (
+    NO_VALID_DAY_MESSAGE,
     WEEKDAY_FIELDS,
     Category,
     Establishment,
@@ -13,6 +14,7 @@ from catalog.models import (
     Promotion,
     is_weekday_number,
 )
+from catalog.schedule import has_valid_day
 
 
 def _current_value(
@@ -166,6 +168,14 @@ class MerchantPromotionSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError(
                 {"ends_on": "A data de fim não pode ser anterior à de início."}
             )
+
+        weekdays = [
+            index
+            for index, field in enumerate(WEEKDAY_FIELDS)
+            if _current_value(self, attrs, field) is not False
+        ]
+        if not has_valid_day(starts_on, ends_on, weekdays):
+            raise serializers.ValidationError({"weekdays": NO_VALID_DAY_MESSAGE})
 
         regular_price: Decimal | None = _current_value(self, attrs, "regular_price")
         promo_price: Decimal | None = _current_value(self, attrs, "promo_price")
