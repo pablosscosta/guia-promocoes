@@ -2,6 +2,7 @@ import { useParams } from "react-router";
 
 import { useEstablishment, usePromotions } from "../api/queries";
 import type { Establishment } from "../api/types";
+import { ImagePlaceholder } from "../components/ImagePlaceholder";
 import { PageTitle } from "../components/PageTitle";
 import { PromotionCard } from "../components/PromotionCard";
 import { EmptyState, ErrorState, LoadingState } from "../components/States";
@@ -33,23 +34,26 @@ function EstablishmentDetails({ establishment }: { establishment: Establishment 
   return (
     <>
       <PageTitle title={establishment.name} />
-      <header className="rounded-2xl border border-line bg-white p-6">
-        <h1 className="text-3xl font-bold">{establishment.name}</h1>
-        <p className="mt-1 text-muted">
-          {establishment.address} · {establishment.neighborhood.name}
-        </p>
-        {establishment.description !== "" && <p className="mt-4">{establishment.description}</p>}
-        <ul className="mt-4 flex flex-wrap gap-2">
-          {establishment.categories.map((category) => (
-            <li
-              key={category.id}
-              className="rounded-full bg-brand-50 px-3 py-1 text-xs font-medium text-brand-800"
-            >
-              {category.name}
-            </li>
-          ))}
-        </ul>
-        <Contacts establishment={establishment} />
+      <header className="overflow-hidden rounded-2xl border border-line bg-white">
+        <ImagePlaceholder label={messages.images.establishment} className="md:aspect-[21/9]" />
+        <div className="p-6">
+          <h1 className="text-2xl font-bold md:text-3xl">{establishment.name}</h1>
+          <p className="mt-1 text-muted">
+            {establishment.address} · {establishment.neighborhood.name}
+          </p>
+          {establishment.description !== "" && <p className="mt-4">{establishment.description}</p>}
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {establishment.categories.map((category) => (
+              <li
+                key={category.id}
+                className="rounded-full bg-brand-50 px-3 py-1 text-xs font-medium text-brand-800"
+              >
+                {category.name}
+              </li>
+            ))}
+          </ul>
+          <Contacts establishment={establishment} />
+        </div>
       </header>
 
       <section aria-labelledby="promotions-title" className="mt-8">

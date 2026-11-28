@@ -29,6 +29,17 @@ describe("EstablishmentPage", () => {
     expect(establishmentFilter).toBe("bar-da-orla");
   });
 
+  it("reserves the space of the storefront photo", async () => {
+    const { container } = renderApp("/estabelecimentos/bar-da-orla");
+
+    await screen.findByRole("heading", { level: 1, name: "Bar da Orla" });
+
+    expect(container.querySelector("header [data-placeholder]")).toHaveAttribute(
+      "data-placeholder",
+      "Imagem do estabelecimento",
+    );
+  });
+
   it("tells when the establishment does not exist", async () => {
     renderApp("/estabelecimentos/nao-existe");
 

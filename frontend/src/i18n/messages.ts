@@ -147,6 +147,10 @@ export const messages = {
     isActive: "Promoção ativa",
     notFound: "Promoção não encontrada.",
   },
+  images: {
+    product: "Imagem do produto",
+    establishment: "Imagem do estabelecimento",
+  },
   notFound: {
     title: "Página não encontrada",
     text: "O endereço pode estar errado ou a página foi removida.",
