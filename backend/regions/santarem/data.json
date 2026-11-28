@@ -15,7 +15,8 @@
     "Bares",
     "Restaurantes",
     "Comida regional",
-    "Açaí e sorvetes",
+    "Açaí",
+    "Sorvetes",
     "Cafés e padarias",
     "Pizzarias",
     "Lanches"
@@ -103,7 +104,7 @@
       "description": "Açaí batido na hora, com peixe frito ou com granola.",
       "address": "Rua do Comércio Velho, s/n",
       "neighborhood": "Fátima",
-      "categories": ["Açaí e sorvetes"],
+      "categories": ["Açaí"],
       "promotions": [
         {
           "title": "Açaí com peixe frito",
@@ -192,10 +193,10 @@
     {
       "owner": { "username": "demo-cupuacu-gelado", "email": "cupuacu-gelado@demo.example.com" },
       "name": "Sorveteria Cupuaçu Gelado",
-      "description": "Sorvetes de frutas da Amazônia: cupuaçu, bacuri, taperebá e tucumã.",
+      "description": "Sorvetes e picolés de frutas da Amazônia, inclusive açaí congelado: cupuaçu, bacuri, taperebá e tucumã.",
       "address": "Travessa das Flores, s/n",
       "neighborhood": "Liberdade",
-      "categories": ["Açaí e sorvetes"],
+      "categories": ["Sorvetes"],
       "promotions": [
         {
           "title": "Segunda bola grátis",
