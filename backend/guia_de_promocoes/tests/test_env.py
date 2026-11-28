@@ -25,6 +25,16 @@ class TestGetStr:
             env.get_str("SAMPLE")
 
 
+class TestGetOptionalStr:
+    def test_returns_stripped_value(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        monkeypatch.setenv("NOTICE", "  Dados fictícios.  ")
+        assert env.get_optional_str("NOTICE") == "Dados fictícios."
+
+    def test_missing_means_empty(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        monkeypatch.delenv("NOTICE", raising=False)
+        assert env.get_optional_str("NOTICE") == ""
+
+
 class TestGetBool:
     @pytest.mark.parametrize("raw", ["1", "true", "True", " yes ", "on"])
     def test_parses_true_values(self, monkeypatch: pytest.MonkeyPatch, raw: str) -> None:

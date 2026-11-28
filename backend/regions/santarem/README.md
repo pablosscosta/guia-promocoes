@@ -12,6 +12,7 @@ REGION_NAME=Santarém
 REGION_LOCALE=pt-BR
 REGION_CURRENCY=BRL
 REGION_TIME_ZONE=America/Santarem
+REGION_DEMO_NOTICE=Demonstração com dados fictícios: estabelecimentos e promoções não são reais.
 ```
 
 Santarém tem um identificador de fuso próprio no banco IANA (`America/Santarem`, UTC−3, sem horário de verão).

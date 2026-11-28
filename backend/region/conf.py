@@ -12,6 +12,7 @@ class RegionSettings:
     locale: str
     currency: str
     time_zone: str
+    demo_notice: str
 
 
 def get_region_settings() -> RegionSettings:
@@ -21,4 +22,5 @@ def get_region_settings() -> RegionSettings:
         locale=settings.REGION_LOCALE,
         currency=settings.REGION_CURRENCY,
         time_zone=settings.TIME_ZONE,
+        demo_notice=settings.REGION_DEMO_NOTICE,
     )
