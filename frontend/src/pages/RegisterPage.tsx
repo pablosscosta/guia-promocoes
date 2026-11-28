@@ -79,7 +79,9 @@ export function RegisterPage() {
         </fieldset>
         <EstablishmentFields errors={errors} errorPrefix="establishment" />
         <div>
-          <SubmitButton pending={pending}>{text.submitRegister}</SubmitButton>
+          <SubmitButton pending={pending} pendingLabel={text.registering}>
+            {text.submitRegister}
+          </SubmitButton>
         </div>
       </form>
       <p className="mt-6 text-sm text-muted">

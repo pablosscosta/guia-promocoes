@@ -11,6 +11,7 @@ export const messages = {
     register: "Cadastrar estabelecimento",
     dashboard: "Meu painel",
     logout: "Sair",
+    menu: "Menu",
     main: "Navegação principal",
   },
   common: {
@@ -83,6 +84,7 @@ export const messages = {
     username: "Usuário",
     password: "Senha",
     submitLogin: "Entrar",
+    loggingIn: "Entrando…",
     invalidCredentials: "Usuário ou senha incorretos.",
     tooManyAttempts: "Muitas tentativas. Aguarde um minuto e tente de novo.",
     noAccount: "Ainda não tem conta?",
@@ -91,6 +93,7 @@ export const messages = {
     accountSection: "Conta de acesso",
     email: "E-mail",
     submitRegister: "Criar conta",
+    registering: "Criando conta…",
     hasAccount: "Já tem conta?",
     merchantOnly: "Esta conta não tem estabelecimento vinculado ao painel.",
   },

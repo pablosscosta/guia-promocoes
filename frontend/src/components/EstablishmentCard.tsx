@@ -6,7 +6,10 @@ export function EstablishmentCard({ establishment }: { establishment: Establishm
   return (
     <article className="flex h-full flex-col rounded-xl border border-line bg-white p-5 shadow-sm">
       <h3 className="text-lg font-semibold">
-        <Link to={`/estabelecimentos/${establishment.slug}`} className="hover:text-brand-700">
+        <Link
+          to={`/estabelecimentos/${establishment.slug}`}
+          className="inline-flex min-h-11 items-center hover:text-brand-700"
+        >
           {establishment.name}
         </Link>
       </h3>

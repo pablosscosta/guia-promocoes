@@ -96,3 +96,20 @@ describe("filter panel", () => {
     expect(screen.queryByRole("button", { name: "Limpar filtros" })).not.toBeInTheDocument();
   });
 });
+
+describe("mobile menu", () => {
+  it("opens with the Menu button and closes after choosing a page", async () => {
+    const { user, router } = renderApp("/");
+    const menu = await screen.findByRole("button", { name: "Menu" });
+    expect(menu).toHaveAttribute("aria-expanded", "false");
+
+    await user.click(menu);
+    expect(menu).toHaveAttribute("aria-expanded", "true");
+
+    const nav = screen.getByRole("navigation", { name: "Navegação principal" });
+    await user.click(within(nav).getByRole("link", { name: "Estabelecimentos" }));
+
+    expect(router.state.location.pathname).toBe("/estabelecimentos");
+    expect(screen.getByRole("button", { name: "Menu" })).toHaveAttribute("aria-expanded", "false");
+  });
+});

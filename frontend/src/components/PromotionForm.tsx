@@ -113,12 +113,12 @@ export function PromotionForm({
         defaultChecked={initial?.weekdays.map(String) ?? ALL_DAYS}
         error={fieldError(errors, "weekdays")}
       />
-      <label className="flex items-center gap-2 text-sm font-medium">
+      <label className="flex min-h-11 items-center gap-3 text-sm font-medium">
         <input
           type="checkbox"
           name="is_active"
           defaultChecked={initial?.is_active ?? true}
-          className="size-4 accent-brand-700"
+          className="size-5 accent-brand-700"
         />
         {text.isActive}
       </label>
