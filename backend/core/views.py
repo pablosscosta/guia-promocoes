@@ -1,22 +1,18 @@
 from rest_framework import status, viewsets
-from rest_framework.views import APIView
+from rest_framework.permissions import AllowAny, IsAuthenticated, IsAuthenticatedOrReadOnly
 from rest_framework.response import Response
-from rest_framework.permissions import AllowAny, IsAuthenticatedOrReadOnly, IsAuthenticated
-from rest_framework.decorators import api_view, permission_classes
+from rest_framework.views import APIView
 from rest_framework_simplejwt.views import TokenObtainPairView
-from django.contrib.auth.models import User
-from .permissions import IsOwnerOrReadOnly
+
 from .models import Category, Establishment, Promotion
+from .permissions import IsOwnerOrReadOnly
 from .serializers import (
-    RegisterSerializer,
     CategorySerializer,
+    CustomTokenObtainPairSerializer,
     EstablishmentSerializer,
     PromotionSerializer,
-    UserSerializer,
-    CustomTokenObtainPairSerializer,
-    MeDetailsSerializer
+    RegisterSerializer,
 )
-
 
 
 # Registro de usuários
@@ -29,12 +25,10 @@ class RegisterView(APIView):
         if serializer.is_valid():
             serializer.save()
             return Response(
-                {"message": "Usuário criado com sucesso"},
-                status=status.HTTP_201_CREATED
+                {"message": "Usuário criado com sucesso"}, status=status.HTTP_201_CREATED
             )
 
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
-
 
 
 # Categorias
@@ -63,7 +57,6 @@ class PromotionViewSet(viewsets.ModelViewSet):
         serializer.save(owner=self.request.user)
 
 
-
 # Perfil do usuário (detalhado)
 class MeDetailsView(APIView):
     permission_classes = [IsAuthenticated]
@@ -77,15 +70,16 @@ class MeDetailsView(APIView):
         establishments_data = EstablishmentSerializer(establishments, many=True).data
         promotions_data = PromotionSerializer(promotions, many=True).data
 
-        return Response({
-            "id": user.id,
-            "username": user.username,
-            "role": user.role,
-            "email": user.email,
-            "establishments": establishments_data,
-            "promotions": promotions_data,
-        })
-
+        return Response(
+            {
+                "id": user.id,
+                "username": user.username,
+                "role": user.role,
+                "email": user.email,
+                "establishments": establishments_data,
+                "promotions": promotions_data,
+            }
+        )
 
 
 # Perfil do usuário (resumido)
@@ -97,14 +91,15 @@ class MeSummaryView(APIView):
         establishments_count = Establishment.objects.filter(owner=user).count()
         promotions_count = Promotion.objects.filter(owner=user).count()
 
-        return Response({
-            "id": user.id,
-            "username": user.username,
-            "establishments_count": establishments_count,
-            "promotions_count": promotions_count,
-        })
+        return Response(
+            {
+                "id": user.id,
+                "username": user.username,
+                "establishments_count": establishments_count,
+                "promotions_count": promotions_count,
+            }
+        )
 
 
 class CustomTokenObtainPairView(TokenObtainPairView):
     serializer_class = CustomTokenObtainPairSerializer
-

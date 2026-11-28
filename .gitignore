@@ -13,6 +13,11 @@ venv/
 # Ignorar banco de dados SQLite local
 db.sqlite3
 
+# Ignorar caches de ferramentas e arquivos estáticos coletados
+.ruff_cache/
+.pytest_cache/
+staticfiles/
+
 # Ignorar Node modules
 node_modules/
 dist/
