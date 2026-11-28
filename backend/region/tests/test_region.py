@@ -14,6 +14,7 @@ class TestRegionSettingsEndpoint:
         settings.REGION_CURRENCY = "BRL"
         settings.TIME_ZONE = "America/Santarem"
         settings.REGION_DEMO_NOTICE = "Dados fictícios."
+        settings.REGION_MAP_CENTER = (-2.4431, -54.7083)
 
         response = api_client.get("/api/config/")
 
@@ -25,10 +26,13 @@ class TestRegionSettingsEndpoint:
             "currency": "BRL",
             "time_zone": "America/Santarem",
             "demo_notice": "Dados fictícios.",
+            "map_center": {"latitude": -2.4431, "longitude": -54.7083},
         }
 
-    def test_demo_notice_is_empty_by_default(self, api_client: APIClient) -> None:
-        assert api_client.get("/api/config/").json()["demo_notice"] == ""
+    def test_demo_notice_and_map_center_are_empty_by_default(self, api_client: APIClient) -> None:
+        body = api_client.get("/api/config/").json()
+
+        assert (body["demo_notice"], body["map_center"]) == ("", None)
 
     def test_ignores_invalid_credentials(self, api_client: APIClient) -> None:
         api_client.credentials(HTTP_AUTHORIZATION="Bearer expired-or-invalid")

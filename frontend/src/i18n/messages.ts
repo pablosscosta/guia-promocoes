@@ -147,6 +147,13 @@ export const messages = {
     isActive: "Promoção ativa",
     notFound: "Promoção não encontrada.",
   },
+  map: {
+    title: "Localização",
+    frameTitle: (name: string) => `Mapa da localização de ${name}`,
+    illustrative: (region: string) =>
+      `Localização ilustrativa: o mapa mostra o centro de ${region}, não o endereço do estabelecimento.`,
+    open: "Ver mapa maior",
+  },
   images: {
     product: "Imagem do produto",
     establishment: "Imagem do estabelecimento",

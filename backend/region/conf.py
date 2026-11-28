@@ -4,6 +4,12 @@ from django.conf import settings
 
 
 @dataclass(frozen=True)
+class MapPoint:
+    latitude: float
+    longitude: float
+
+
+@dataclass(frozen=True)
 class RegionSettings:
     """What makes one deployment specific to its city or region."""
 
@@ -13,6 +19,7 @@ class RegionSettings:
     currency: str
     time_zone: str
     demo_notice: str
+    map_center: MapPoint | None
 
 
 def get_region_settings() -> RegionSettings:
@@ -23,4 +30,7 @@ def get_region_settings() -> RegionSettings:
         currency=settings.REGION_CURRENCY,
         time_zone=settings.TIME_ZONE,
         demo_notice=settings.REGION_DEMO_NOTICE,
+        map_center=None
+        if settings.REGION_MAP_CENTER is None
+        else MapPoint(*settings.REGION_MAP_CENTER),
     )

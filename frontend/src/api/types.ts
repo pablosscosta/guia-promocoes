@@ -7,6 +7,8 @@ export interface RegionSettings {
   currency: string;
   time_zone: string;
   demo_notice: string;
+  /** Fallback point for establishments without coordinates; null when not configured. */
+  map_center: { latitude: number; longitude: number } | null;
 }
 
 export interface Category {

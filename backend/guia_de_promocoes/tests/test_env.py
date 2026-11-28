@@ -73,6 +73,22 @@ class TestGetInt:
             env.get_int("NUMBER", default=0)
 
 
+class TestGetOptionalCoordinates:
+    def test_parses_latitude_and_longitude(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        monkeypatch.setenv("CENTER", " -2.4431, -54.7083 ")
+        assert env.get_optional_coordinates("CENTER") == (-2.4431, -54.7083)
+
+    def test_missing_means_none(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        monkeypatch.delenv("CENTER", raising=False)
+        assert env.get_optional_coordinates("CENTER") is None
+
+    @pytest.mark.parametrize("raw", ["-2.44", "a,b", "1,2,3", "91,0", "0,181"])
+    def test_rejects_invalid_values(self, monkeypatch: pytest.MonkeyPatch, raw: str) -> None:
+        monkeypatch.setenv("CENTER", raw)
+        with pytest.raises(ImproperlyConfigured, match="CENTER"):
+            env.get_optional_coordinates("CENTER")
+
+
 class TestGetList:
     def test_splits_on_commas_and_strips_blanks(self, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setenv("ITEMS", " a.com, b.com ,,")

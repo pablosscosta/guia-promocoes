@@ -2,6 +2,7 @@ import { useParams } from "react-router";
 
 import { useEstablishment, usePromotions } from "../api/queries";
 import type { Establishment } from "../api/types";
+import { EstablishmentMap } from "../components/EstablishmentMap";
 import { ImagePlaceholder } from "../components/ImagePlaceholder";
 import { PageTitle } from "../components/PageTitle";
 import { PromotionCard } from "../components/PromotionCard";
@@ -76,6 +77,8 @@ function EstablishmentDetails({ establishment }: { establishment: Establishment 
           </ul>
         )}
       </section>
+
+      <EstablishmentMap establishment={establishment} />
     </>
   );
 }
