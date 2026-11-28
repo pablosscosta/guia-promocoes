@@ -1,148 +1,161 @@
-# 📘 Guia de Promoções
+# Guia de Promoções
 
-Aplicação web para listar promoções de bares e restaurantes por região.  
-Desenvolvida com Django no backend e Vue.js no frontend, com consumo via API e painel administrativo.
+Plataforma open source de guia de promoções locais, adaptável a qualquer cidade: estabelecimentos publicam suas ofertas e o público encontra o que vale hoje, perto de casa. A cidade é configuração e dados, não código.
 
----
+[![Backend](https://github.com/pablosscosta/guia-promocoes/actions/workflows/backend.yml/badge.svg)](https://github.com/pablosscosta/guia-promocoes/actions/workflows/backend.yml)
+[![Frontend](https://github.com/pablosscosta/guia-promocoes/actions/workflows/frontend.yml/badge.svg)](https://github.com/pablosscosta/guia-promocoes/actions/workflows/frontend.yml)
+[![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue.svg)](LICENSE)
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![Django](https://img.shields.io/badge/Django-6-092E20?logo=django&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
 
-## 📌 Visão Geral / Contexto
+## Demonstração
 
-Este projeto foi criado para facilitar a divulgação de promoções locais em estabelecimentos gastronômicos.  
-Permite que usuários visualizem ofertas por região, enquanto o cadastro é feito por administradores via painel Django ou requisições autenticadas.  
-É voltado para empreendedores, gestores de bares e restaurantes, e profissionais de marketing local.
+> **TODO (Pablo):** adicionar o link do deploy da demonstração de Santarém (PA) e prints ou GIF em `docs/assets/` depois da publicação.
 
----
+A demonstração usa **dados fictícios** de Santarém (PA): os bairros são reais, mas os estabelecimentos e as promoções foram inventados.
 
-## 📊 Status do Projeto
+## Funcionalidades
 
-- 🚧 Em evolução, com novas funcionalidades planejadas  
+**Público (sem conta)**
+- Promoções válidas hoje, calculadas no fuso da região.
+- Lista de promoções e de estabelecimentos com busca que ignora acentos ("acai" encontra "Açaí") e filtros por categoria e bairro, guardados na URL para compartilhar.
+- Página de cada estabelecimento com contatos e promoções.
+- Preços, datas e dias da semana no formato da região (`Intl`), mostrando o primeiro e o último dia em que a promoção realmente vale.
 
----
+**Estabelecimento (painel)**
+- Cadastro da conta junto com o estabelecimento, numa só transação.
+- Criar, editar, ativar e desativar, e excluir promoções, com preço normal e promocional (campo com máscara de moeda), período de validade e dias da semana.
+- Editar os dados do estabelecimento.
 
-## 🚀 Tecnologias Utilizadas
+**Operador da instância**
+- Admin do Django para bairros, categorias, usuários e moderação.
+- `load_region`: carrega a cidade inteira (bairros, categorias, estabelecimentos e promoções) a partir de um pacote JSON.
 
-- Python  
-- Django  
-- Django REST Framework  
-- Vue.js  
-- TypeScript  
-- HTML  
-- CSS  
-- SQLite  
+## Tecnologias
 
----
+| Camada | Tecnologia | Por quê |
+|---|---|---|
+| API | Django 6 + Django REST Framework | Admin pronto para o operador, ORM com constraints no banco e serializers para validar a entrada. |
+| Autenticação | Simple JWT | API e site em domínios diferentes; refresh token rotacionado com blacklist ([ADR 0004](docs/adr/0004-autenticacao-jwt.md)). |
+| Frontend | React 19 + TypeScript strict + Vite | Tipos estritos e o mesmo padrão dos meus outros projetos ([ADR 0006](docs/adr/0006-stack-do-frontend.md)). |
+| Dados no frontend | TanStack Query | Cache, estados de carregamento e erro, e invalidação depois de editar. |
+| Estilo | Tailwind CSS 4 | Tokens de cor num só lugar e visual consistente sem biblioteca de componentes. |
+| Testes | pytest, Vitest, Testing Library, MSW | Testes pelo comportamento, com a API simulada no nível do HTTP. |
+| Qualidade | Ruff, ESLint, Prettier, GitHub Actions | Lint, formatação e testes em todo PR, separados por backend e frontend. |
 
-## 🛠️ Funcionalidades
+## Arquitetura
 
-- [x] Autenticação e autorização (login, cadastro, permissões por objeto)  
-- [x] Integração frontend-backend via API REST  
-- [x] CRUD completo de categorias, estabelecimentos e promoções  
-- [x] Listagem e filtros funcionando na interface  
-- [x] Painel administrativo pronto para gestão de dados
-- [x] Fluxo diferenciado de dashboards para clientes e estabelecimentos
+```mermaid
+flowchart LR
+    visitante([Visitante]) --> spa
+    lojista([Estabelecimento]) --> spa
+    operador([Operador]) --> admin
 
+    subgraph frontend [Frontend: React]
+        spa[Site e painel]
+    end
 
----
+    subgraph backend [Backend: Django]
+        api[API REST<br/>/api/]
+        admin[Admin<br/>/admin/]
+        config[Configuração da região<br/>variáveis REGION_*]
+    end
 
-## 📘 Como Rodar o Projeto
-Siga os passos abaixo para configurar e executar o projeto em sua máquina local.
+    pacote[(Pacote de região<br/>regions/cidade/data.json)] -- load_region --> db[(Banco de dados)]
+    spa -- JSON + JWT --> api
+    api --> db
+    admin --> db
+    config -. /api/config/ .-> spa
+```
 
-### 🔧 Pré-requisitos
-- Python 3.8+  
-- pip (gerenciador de pacotes Python)  
-- Node.js (LTS recomendado)  
-- npm (gerenciador de pacotes Node.js)  
+Cada deploy atende **uma região** ([ADR 0001](docs/adr/0001-uma-instancia-por-regiao.md)): nome, idioma, moeda e fuso vêm de variáveis de ambiente e chegam ao frontend por `/api/config/`, e os dados da cidade chegam por um pacote JSON ([ADR 0002](docs/adr/0002-pacote-de-regiao.md)). As regras de negócio ficam nos modelos (constraints e `clean()`), então valem igualmente para a API, o admin e a carga do pacote. Para usar em outra cidade, veja [Como adaptar para a sua cidade](docs/adaptar-para-sua-cidade.md).
 
----
+## Como rodar localmente
 
-### ⚙️ Configuração do Backend (Django)
+**Pré-requisitos:** Python 3.12+, Node.js 24+ e npm.
+
+### Backend
+
 ```bash
-# Navegue até a pasta backend
 cd backend
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements-dev.txt
+cp .env.example .env
+```
 
-# Crie e ative um ambiente virtual (recomendado)
-python -m venv venv
+Gere uma chave secreta e cole em `DJANGO_SECRET_KEY`, no `backend/.env`:
 
-# No Windows:
-.\venv\Scripts\activate
+```bash
+python -c "from django.core.management.utils import get_random_secret_key as k; print(k())"
+```
 
-# No macOS/Linux:
-source venv/bin/activate
+Para ver a demonstração de Santarém, ajuste também no `.env` as variáveis de região indicadas em [backend/regions/santarem/README.md](backend/regions/santarem/README.md). Todas as variáveis estão comentadas no [`.env.example`](backend/.env.example).
 
-# Instale as dependências
-pip install -r requirements.txt
-
-# Execute as migrações
+```bash
 python manage.py migrate
-
-# Crie um superusuário
+python manage.py load_region regions/santarem
 python manage.py createsuperuser
-
-# Inicie o servidor
 python manage.py runserver
 ```
 
-O backend estará acessível em: **http://127.0.0.1:8000/api/**  
-Nesta URL você verá a página do Django REST Framework com os endpoints disponíveis.
+A API fica em http://127.0.0.1:8000/api/ e o admin em http://127.0.0.1:8000/admin/.
 
+As contas de estabelecimento criadas pelo pacote não têm senha. Para entrar no painel com elas, rode a carga com `DEMO_MERCHANT_PASSWORD` definida:
 
----
-
-### 🎨 Configuração do Frontend (Vue.js)
 ```bash
-# Abra um novo terminal e navegue até a pasta frontend
+DEMO_MERCHANT_PASSWORD='uma-senha-forte' python manage.py load_region regions/santarem
+```
+
+### Frontend
+
+Em outro terminal:
+
+```bash
 cd frontend
-
-# Instale as dependências
-npm install
-
-# Inicie o servidor de desenvolvimento
+npm ci
 npm run dev
 ```
 
-O frontend estará acessível em: **http://localhost:5173/**
+O site fica em http://localhost:5173. Ele usa a API em `http://127.0.0.1:8000/api` por padrão; para outro endereço, veja o [`frontend/.env.example`](frontend/.env.example).
 
----
+## Testes
 
-### 💻 Uso
-Após iniciar ambos os servidores (backend e frontend), acesse **http://localhost:5173/** em seu navegador para interagir com o aplicativo.  
-Os links de navegação para **Estabelecimentos** e **Promoções** estarão disponíveis na página inicial.
-
----
-
-## 📂 Estrutura do Projeto
-```
-guia-promocoes/
-│
-├── backend/
-│   ├── core/              # Models, serializers e views
-│   ├── manage.py
-│   └── requirements.txt
-│
-├── frontend/
-│   ├── src/               # Código Vue.js
-│   └── package.json
-│
-└── README.md
+```bash
+cd backend && pytest
 ```
 
----
+```bash
+cd frontend && npm test
+```
 
-## ⏭️ Próximas Etapas
+- **Backend (149 testes):** regras dos modelos e constraints do banco; permissões (anônimo, lojista, staff) e isolamento entre estabelecimentos; cadastro atômico, rotação e revogação de tokens e limite de tentativas; filtros, paginação e limite de queries por listagem; busca sem acentos; carga de pacotes, com um teste que valida **todos** os pacotes em `regions/`.
+- **Frontend (52 testes):** fluxos do usuário com a API simulada pelo MSW: filtros pela URL, login com retorno à página pedida, cadastro com erros nos campos, criação, edição e exclusão no painel, renovação de token compartilhada entre requisições, e formatação por região (inclusive em outra moeda e idioma).
 
-- [ ] Padronização de UI/UX (definição de paleta de cores, tipografia e componentes base responsivos)
+O CI roda lint, formatação, checks do Django, migrações pendentes, testes e build a cada PR.
 
+## Decisões e aprendizados
 
----
+- **A cidade é configuração e dados, não código.** Separar o que muda por região (variáveis e pacote) do produto permitiu montar a demonstração de Santarém sem uma linha específica da cidade no código. Até as categorias são locais: em Santarém, açaí batido é refeição, e o congelado é sorvete ([ADR 0001](docs/adr/0001-uma-instancia-por-regiao.md), [ADR 0002](docs/adr/0002-pacote-de-regiao.md)).
+- **Regras no banco e no modelo, não só na API.** `CheckConstraint` e `clean()` garantem preço promocional menor que o normal e período com pelo menos um dia válido em qualquer caminho de escrita. A refatoração começou fechando falhas reais: anônimos apagavam categorias e um lojista criava promoções no estabelecimento de outro. Cada uma virou teste de regressão.
+- **Mostrar a data em que a promoção realmente vale.** Uma promoção de fim de semana "até quarta, 27/01" na prática termina no domingo, dia 24; o card mostra "Até dom., 24/01/2027".
+- **Sessão JWT com renovação única.** Como o refresh token é rotacionado, duas renovações simultâneas se anulariam; o cliente compartilha uma só ([ADR 0004](docs/adr/0004-autenticacao-jwt.md)).
+- **Busca sem acentos portável.** Um texto normalizado por registro funciona igual no SQLite e no PostgreSQL, ao contrário da extensão `unaccent` ([ADR 0005](docs/adr/0005-busca-sem-acentos.md)).
 
-## 📄 Licença
+## Próximos passos
 
-Este projeto está licenciado sob a [MIT License](LICENSE).
+O que ficou fora do MVP está no [ROADMAP.md](ROADMAP.md). Os principais itens: deploy da demonstração, imagens de produto, categoria por promoção e mapa opcional.
 
----
+## Licença
 
-## 👤 Autor / Contato
+[MIT](LICENSE).
 
-**Pablo Sousa da Costa**  
-[LinkedIn](https://www.linkedin.com/in/pablosilva013/)  
-📧 pablosousa013@gmail.com
+## Autor
+
+**Pablo Costa**
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-pablosilva013-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/pablosilva013)
+[![GitHub](https://img.shields.io/badge/GitHub-pablosscosta-181717?logo=github&logoColor=white)](https://github.com/pablosscosta)
+[![Portfólio](https://img.shields.io/badge/Portf%C3%B3lio-acessar-0F766E?logo=netlify&logoColor=white)](https://portfolio-pablosscosta.netlify.app/)
