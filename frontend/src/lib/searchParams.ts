@@ -1,10 +1,12 @@
 import { useSearchParams } from "react-router";
 
+import { whenFromSearch, writeWhen, type When } from "./when";
+
 export interface ListParams {
   search: string | undefined;
   category: string | undefined;
   neighborhood: string | undefined;
-  today: boolean;
+  when: When;
   page: number;
 }
 
@@ -19,7 +21,7 @@ export function useListParams() {
     search: valueOrUndefined(searchParams.get("busca")),
     category: valueOrUndefined(searchParams.get("categoria")),
     neighborhood: valueOrUndefined(searchParams.get("bairro")),
-    today: searchParams.get("hoje") === "1",
+    when: whenFromSearch(searchParams),
     page: parsePage(searchParams.get("pagina")),
   };
 
@@ -28,9 +30,7 @@ export function useListParams() {
     setIfPresent(next, "busca", filters.search);
     setIfPresent(next, "categoria", filters.category);
     setIfPresent(next, "bairro", filters.neighborhood);
-    if (filters.today) {
-      next.set("hoje", "1");
-    }
+    writeWhen(next, filters.when);
     setSearchParams(next);
   };
 

@@ -34,7 +34,7 @@ describe("PromotionsPage", () => {
   it("reads filters from the URL, so a filtered list can be shared", async () => {
     const queries = recordPromotionQueries();
 
-    renderApp("/promocoes?categoria=bares&hoje=1&busca=chope");
+    renderApp("/promocoes?categoria=bares&quando=hoje&busca=chope");
 
     await waitFor(() => {
       expect(queries.length).toBeGreaterThan(0);
@@ -44,7 +44,8 @@ describe("PromotionsPage", () => {
     expect(query?.get("available_today")).toBe("true");
     expect(query?.get("search")).toBe("chope");
     expect(await screen.findByRole("combobox", { name: "Categoria" })).toHaveValue("bares");
-    expect(screen.getByRole("checkbox", { name: "Somente válidas hoje" })).toBeChecked();
+    expect(screen.getByRole("button", { name: "Hoje" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("combobox", { name: "Quando" })).toHaveValue("hoje");
   });
 
   it("shows how the promotion can be used", async () => {
