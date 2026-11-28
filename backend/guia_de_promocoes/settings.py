@@ -88,7 +88,7 @@ REST_FRAMEWORK = {
     ),
     # Secure by default: writes require authentication unless a view opts out explicitly.
     "DEFAULT_PERMISSION_CLASSES": ("rest_framework.permissions.IsAuthenticatedOrReadOnly",),
-    "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
+    "DEFAULT_PAGINATION_CLASS": "catalog.pagination.PagePagination",
     "PAGE_SIZE": 20,
     # Login and sign-up are rate limited to slow down brute force and spam accounts.
     "DEFAULT_THROTTLE_RATES": {"auth": env.get_str("AUTH_THROTTLE_RATE", default="10/minute")},
