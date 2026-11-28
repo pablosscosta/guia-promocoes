@@ -92,6 +92,19 @@ class TestRegister:
         assert response.status_code == status.HTTP_400_BAD_REQUEST
         assert "email" in response.json()
 
+    def test_username_is_unique_ignoring_case(
+        self,
+        api_client: APIClient,
+        registration: dict[str, Any],
+        make_user: Callable[..., User],
+    ) -> None:
+        make_user(username="BarDaOrla")
+
+        response = api_client.post(REGISTER_URL, registration, format="json")
+
+        assert response.status_code == status.HTTP_400_BAD_REQUEST
+        assert "username" in response.json()
+
 
 class TestTokens:
     def test_login_returns_token_pair(self, api_client: APIClient, merchant: User) -> None:

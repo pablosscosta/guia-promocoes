@@ -19,6 +19,12 @@ class RegistrationSerializer(serializers.ModelSerializer):
         model = User
         fields = ["username", "email", "password", "establishment"]
 
+    def validate_username(self, value: str) -> str:
+        # Login is case sensitive: "BarDaOrla" and "bardaorla" as two accounts would confuse users.
+        if User.objects.filter(username__iexact=value).exists():
+            raise serializers.ValidationError("Já existe uma conta com este nome de usuário.")
+        return value
+
     def validate_email(self, value: str) -> str:
         email = value.strip().lower()
         if User.objects.filter(email__iexact=email).exists():
