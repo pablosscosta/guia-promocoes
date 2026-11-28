@@ -107,6 +107,8 @@ SITE_NAME = env.get_str("SITE_NAME", default="Guia de Promoções")
 REGION_NAME = env.get_str("REGION_NAME", default="Sua cidade")
 REGION_LOCALE = env.get_str("REGION_LOCALE", default="pt-BR")
 REGION_CURRENCY = env.get_str("REGION_CURRENCY", default="BRL")
+# Banner shown by the frontend, e.g. to flag fictitious demo data. Empty hides it.
+REGION_DEMO_NOTICE = env.get_optional_str("REGION_DEMO_NOTICE")
 TIME_ZONE = env.get_str("REGION_TIME_ZONE", default="America/Sao_Paulo")
 LANGUAGE_CODE = REGION_LOCALE.lower()
 USE_I18N = True

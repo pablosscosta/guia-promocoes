@@ -2,9 +2,10 @@
 
 from django.db.models import QuerySet
 from django.utils import timezone
-from rest_framework import filters, viewsets
+from rest_framework import viewsets
 
 from catalog.models import Category, Establishment, Neighborhood, Promotion
+from catalog.search import NormalizedSearchFilter
 from catalog.serializers import (
     CategorySerializer,
     EstablishmentSerializer,
@@ -30,12 +31,13 @@ class NeighborhoodViewSet(viewsets.ReadOnlyModelViewSet):
 
 
 class EstablishmentViewSet(viewsets.ReadOnlyModelViewSet):
-    """Filters: ?search=, ?category=<slug>, ?neighborhood=<slug>."""
+    """Filters: ?search= (name, description; ignores accents), ?category=<slug>,
+    ?neighborhood=<slug>.
+    """
 
     serializer_class = EstablishmentSerializer
     lookup_field = "slug"
-    filter_backends = [filters.SearchFilter]
-    search_fields = ["name", "description"]
+    filter_backends = [NormalizedSearchFilter]
 
     def get_queryset(self) -> QuerySet[Establishment]:
         queryset = Establishment.objects.select_related("neighborhood").prefetch_related(
@@ -52,13 +54,13 @@ class EstablishmentViewSet(viewsets.ReadOnlyModelViewSet):
 class PromotionViewSet(viewsets.ReadOnlyModelViewSet):
     """Published promotions.
 
-    Filters: ?search=, ?category=<slug>, ?neighborhood=<slug>, ?establishment=<slug>,
+    Filters: ?search= (title, description and establishment, ignoring accents),
+    ?category=<slug>, ?neighborhood=<slug>, ?establishment=<slug>,
     ?available_today=true (valid today, on today's weekday, in the region's time zone).
     """
 
     serializer_class = PromotionSerializer
-    filter_backends = [filters.SearchFilter]
-    search_fields = ["title", "description", "establishment__name"]
+    filter_backends = [NormalizedSearchFilter]
 
     def get_queryset(self) -> QuerySet[Promotion]:
         today = timezone.localdate()

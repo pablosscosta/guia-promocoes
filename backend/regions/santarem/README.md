@@ -7,12 +7,14 @@
 No `backend/.env`:
 
 ```dotenv
-SITE_NAME=Promoções de Santarém
 REGION_NAME=Santarém
 REGION_LOCALE=pt-BR
 REGION_CURRENCY=BRL
 REGION_TIME_ZONE=America/Santarem
+REGION_DEMO_NOTICE=Demonstração com dados fictícios: estabelecimentos e promoções não são reais.
 ```
+
+O site aparece como "Guia de Promoções - Santarém": o nome do produto (`SITE_NAME`, padrão "Guia de Promoções") seguido da região.
 
 Santarém tem um identificador de fuso próprio no banco IANA (`America/Santarem`, UTC−3, sem horário de verão).
 
@@ -21,5 +23,7 @@ Santarém tem um identificador de fuso próprio no banco IANA (`America/Santarem
 ```bash
 python manage.py load_region regions/santarem
 ```
+
+As categorias seguem o costume local: **Açaí** é o açaí batido, servido em tigela ou com peixe, como refeição; o açaí congelado, de sorvete ou picolé, fica em **Sorvetes**. Outra região pode organizar as categorias de outro jeito sem mudar código, só o pacote.
 
 O pacote tem, de propósito, casos que exercitam os filtros da API: promoções só em certos dias da semana, uma com início futuro, algumas com data de fim e uma inativa.

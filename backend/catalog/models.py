@@ -6,15 +6,19 @@ from datetime import date
 from functools import reduce
 
 from django.conf import settings
+from django.core.exceptions import ValidationError
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.db.models import F, Q
 from django.utils import timezone
 
+from catalog.schedule import has_valid_day
+from catalog.search import search_text
 from catalog.slugs import AutoSlugModel
 
 WEEKDAY_FIELDS = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
 WEEKDAY_LABELS = ("segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo")
+NO_VALID_DAY_MESSAGE = "O período escolhido não inclui nenhum dos dias da semana marcados."
 
 
 def is_weekday_number(value: object) -> bool:
@@ -85,6 +89,7 @@ class Establishment(AutoSlugModel):
         blank=True,
         validators=[MinValueValidator(-180), MaxValueValidator(180)],
     )
+    search_text = models.TextField(editable=False, default="")
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -103,6 +108,23 @@ class Establishment(AutoSlugModel):
 
     def __str__(self) -> str:
         return self.name
+
+    def save(self, *args, **kwargs) -> None:
+        self.search_text = search_text(self.name, self.description)
+        _include_search_text(kwargs)
+        super().save(*args, **kwargs)
+        # Promotions are found by their establishment's name too.
+        promotions = list(self.promotions.all())
+        for promotion in promotions:
+            promotion.search_text = promotion.build_search_text(self.name)
+        Promotion.objects.bulk_update(promotions, ["search_text"])
+
+
+def _include_search_text(save_kwargs: dict) -> None:
+    """A save limited to some fields must still store the recomputed search text."""
+    update_fields = save_kwargs.get("update_fields")
+    if update_fields is not None:
+        save_kwargs["update_fields"] = {*update_fields, "search_text"}
 
 
 class PromotionQuerySet(models.QuerySet["Promotion"]):
@@ -154,6 +176,7 @@ class Promotion(models.Model):
     saturday = models.BooleanField(WEEKDAY_LABELS[5], default=True)
     sunday = models.BooleanField(WEEKDAY_LABELS[6], default=True)
     is_active = models.BooleanField("ativa", default=True)
+    search_text = models.TextField(editable=False, default="")
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -185,6 +208,18 @@ class Promotion(models.Model):
 
     def __str__(self) -> str:
         return self.title
+
+    def save(self, *args, **kwargs) -> None:
+        self.search_text = self.build_search_text(self.establishment.name)
+        _include_search_text(kwargs)
+        super().save(*args, **kwargs)
+
+    def clean(self) -> None:
+        if not has_valid_day(self.starts_on, self.ends_on, self.weekdays):
+            raise ValidationError(NO_VALID_DAY_MESSAGE)
+
+    def build_search_text(self, establishment_name: str) -> str:
+        return search_text(self.title, self.description, establishment_name)
 
     @property
     def weekdays(self) -> list[int]:

@@ -15,6 +15,11 @@ def get_str(name: str, default: str | None = None) -> str:
     return value
 
 
+def get_optional_str(name: str) -> str:
+    """Text that may be absent; unset and blank both mean empty."""
+    return os.environ.get(name, "").strip()
+
+
 def get_bool(name: str, default: bool) -> bool:
     raw = os.environ.get(name)
     if raw is None:
