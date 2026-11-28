@@ -16,14 +16,17 @@ export function HomePage() {
   return (
     <>
       <PageTitle />
-      <section className="rounded-2xl bg-brand-700 px-6 py-12 text-white md:px-12">
-        <h1 className="text-3xl font-bold md:text-4xl">
+      {/* Compact on phones, so the first promotion shows up without scrolling. */}
+      <section className="rounded-2xl bg-brand-700 px-5 py-6 text-white md:px-12 md:py-12">
+        <h1 className="text-2xl font-bold md:text-4xl">
           {messages.home.title(region.region_name)}
         </h1>
-        <p className="mt-3 max-w-2xl text-brand-50">{messages.home.subtitle}</p>
+        <p className="mt-2 max-w-2xl text-sm text-brand-50 md:mt-3 md:text-base">
+          {messages.home.subtitle}
+        </p>
         <Link
           to="/promocoes"
-          className="mt-6 inline-block rounded-md bg-white px-5 py-2.5 text-sm font-semibold text-brand-800 hover:bg-brand-50"
+          className="mt-4 inline-flex min-h-11 items-center rounded-md bg-white px-5 text-sm font-semibold text-brand-800 hover:bg-brand-50 md:mt-6"
         >
           {messages.home.seeAll}
         </Link>
@@ -55,7 +58,7 @@ export function HomePage() {
         <p className="mt-2 text-muted">{messages.home.merchantText}</p>
         <Link
           to="/cadastro"
-          className="mt-5 inline-block rounded-md bg-accent-500 px-5 py-2.5 text-sm font-semibold text-ink hover:bg-accent-600"
+          className="mt-5 inline-flex min-h-11 items-center rounded-md bg-accent-500 px-5 text-sm font-semibold text-ink hover:bg-accent-600"
         >
           {messages.nav.register}
         </Link>

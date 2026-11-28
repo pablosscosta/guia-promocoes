@@ -60,7 +60,7 @@ export function DashboardPage() {
           </h2>
           <Link
             to="/painel/promocoes/nova"
-            className="rounded-md bg-brand-700 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-800"
+            className="inline-flex min-h-11 items-center rounded-md bg-brand-700 px-4 text-sm font-semibold text-white hover:bg-brand-800"
           >
             {text.newPromotion}
           </Link>
@@ -114,7 +114,7 @@ function PromotionRow({ promotion }: { promotion: MerchantPromotion }) {
   };
 
   const actionClass =
-    "rounded-md border border-line px-3 py-1.5 text-sm font-medium hover:bg-surface";
+    "inline-flex min-h-11 items-center rounded-md border border-line px-3 text-sm font-medium hover:bg-surface";
 
   return (
     <article className="rounded-xl border border-line bg-white p-4">
@@ -169,7 +169,7 @@ function PromotionRow({ promotion }: { promotion: MerchantPromotion }) {
           <p className="text-sm text-danger">{text.confirmRemoveQuestion}</p>
           <button
             type="button"
-            className="rounded-md bg-danger px-3 py-1.5 text-sm font-semibold text-white disabled:opacity-60"
+            className="min-h-11 rounded-md bg-danger px-3 text-sm font-semibold text-white disabled:opacity-60"
             disabled={remove.isPending}
             onClick={() => {
               remove.mutate(promotion.id);

@@ -54,7 +54,9 @@ export function LoginPage() {
           autoComplete="current-password"
           required
         />
-        <SubmitButton pending={pending}>{text.submitLogin}</SubmitButton>
+        <SubmitButton pending={pending} pendingLabel={text.loggingIn}>
+          {text.submitLogin}
+        </SubmitButton>
       </form>
       <p className="mt-6 text-sm text-muted">
         {text.noAccount}{" "}

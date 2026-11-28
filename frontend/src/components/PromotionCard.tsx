@@ -22,7 +22,7 @@ export function PromotionCard({ promotion, showEstablishment = true }: Promotion
         <p className="mt-1 text-sm text-muted">
           <Link
             to={`/estabelecimentos/${establishment.slug}`}
-            className="font-medium text-brand-700 hover:underline"
+            className="inline-flex min-h-11 items-center font-medium text-brand-700 hover:underline"
           >
             {establishment.name}
           </Link>{" "}

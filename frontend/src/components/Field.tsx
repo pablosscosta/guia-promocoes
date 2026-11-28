@@ -12,8 +12,9 @@ import { messages } from "../i18n/messages";
 import { useRegion } from "../region/context";
 import { createMoneyInput } from "../region/format";
 
+// 44px tall and 16px text on phones: comfortable to tap, and iOS does not zoom into the field.
 const controlClass =
-  "mt-1 w-full rounded-md border bg-white px-3 py-2 text-sm aria-invalid:border-danger";
+  "mt-1 min-h-11 w-full rounded-md border bg-white px-3 py-2 text-base md:text-sm aria-invalid:border-danger";
 
 interface FieldShellProps {
   id: string;
@@ -192,15 +193,19 @@ export function CheckboxGroup({
   return (
     <fieldset aria-describedby={error === undefined ? undefined : errorId}>
       <legend className="text-sm font-medium">{legend}</legend>
-      <div className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
+      {/* Pills: the real checkbox stays for keyboards and screen readers, visually hidden. */}
+      <div className="mt-2 flex flex-wrap gap-2">
         {options.map((option) => (
-          <label key={option.value} className="flex items-center gap-2 text-sm">
+          <label
+            key={option.value}
+            className="flex min-h-11 cursor-pointer items-center rounded-full border border-line px-4 text-sm font-medium has-checked:border-brand-700 has-checked:bg-brand-700 has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand-600"
+          >
             <input
               type="checkbox"
               name={name}
               value={option.value}
               defaultChecked={defaultChecked.includes(option.value)}
-              className="size-4 accent-brand-700"
+              className="sr-only"
             />
             {option.label}
           </label>
@@ -226,14 +231,25 @@ export function FormError({ message }: { message: string | undefined }) {
   );
 }
 
-export function SubmitButton({ pending, children }: { pending: boolean; children: ReactNode }) {
+interface SubmitButtonProps {
+  pending: boolean;
+  children: ReactNode;
+  /** Text while the request runs, e.g. "Entrando…" on the login form. */
+  pendingLabel?: string;
+}
+
+export function SubmitButton({
+  pending,
+  children,
+  pendingLabel = messages.common.saving,
+}: SubmitButtonProps) {
   return (
     <button
       type="submit"
       disabled={pending}
-      className="rounded-md bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-800 disabled:opacity-60"
+      className="min-h-11 rounded-md bg-brand-700 px-5 text-sm font-semibold text-white hover:bg-brand-800 disabled:opacity-60"
     >
-      {pending ? messages.common.saving : children}
+      {pending ? pendingLabel : children}
     </button>
   );
 }

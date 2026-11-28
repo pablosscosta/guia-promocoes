@@ -22,6 +22,10 @@ export interface PromotionFilters {
   neighborhood?: string | undefined;
   establishment?: string | undefined;
   available_today?: boolean | undefined;
+  /** Valid on this date (YYYY-MM-DD): period and weekday. */
+  on?: string | undefined;
+  /** Runs on this weekday (0 = Monday ... 6 = Sunday). */
+  weekday?: number | undefined;
   page?: number | undefined;
 }
 

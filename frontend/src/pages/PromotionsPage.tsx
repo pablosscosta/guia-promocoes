@@ -6,14 +6,17 @@ import { PromotionCard } from "../components/PromotionCard";
 import { EmptyState, ErrorState, LoadingState } from "../components/States";
 import { messages } from "../i18n/messages";
 import { useListParams } from "../lib/searchParams";
+import { whenFilters } from "../lib/when";
+import { useRegion } from "../region/context";
 
 export function PromotionsPage() {
+  const { region } = useRegion();
   const { params, setFilters, setPage } = useListParams();
   const promotions = usePromotions({
     search: params.search,
     category: params.category,
     neighborhood: params.neighborhood,
-    available_today: params.today,
+    ...whenFilters(params.when, region.time_zone),
     page: params.page,
   });
 
@@ -25,7 +28,7 @@ export function PromotionsPage() {
         params={params}
         onChange={setFilters}
         searchLabel={messages.filters.searchPromotions}
-        showToday
+        showWhen
       />
       {promotions.isPending ? (
         <LoadingState />
