@@ -12,9 +12,7 @@ Plataforma open source de guia de promoções locais, adaptável a qualquer cida
 
 ## Demonstração
 
-> **TODO (Pablo):** adicionar o link do deploy da demonstração de Santarém (PA) e prints ou GIF em `docs/assets/` depois da publicação.
-
-A demonstração usa **dados fictícios** de Santarém (PA): os bairros são reais, mas os estabelecimentos e as promoções foram inventados.
+A demonstração usa **dados fictícios** de Santarém (PA): os bairros são reais, mas os estabelecimentos e as promoções foram inventados. Para vê-la na sua máquina, siga [Como rodar localmente](#como-rodar-localmente): o pacote `regions/santarem` carrega a cidade inteira com um comando.
 
 ## Funcionalidades
 
