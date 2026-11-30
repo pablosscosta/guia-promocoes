@@ -1,0 +1,15 @@
+{
+  "name": "guia-promocoes-demo",
+  "private": true,
+  "description": "Records the demo video of the real app with the fictitious Santarém data (dev-only tool).",
+  "type": "module",
+  "scripts": {
+    "record": "node record.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.60.0"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

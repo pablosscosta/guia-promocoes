@@ -1,6 +1,6 @@
 # Guia de Promoções
 
-Plataforma open source de guia de promoções locais, adaptável a qualquer cidade: estabelecimentos publicam suas ofertas e o público encontra o que vale hoje, perto de casa. A cidade é configuração e dados, não código.
+Plataforma open source de guia de promoções locais, adaptável a qualquer cidade: estabelecimentos publicam suas ofertas e o público encontra o que vale hoje, perto de casa. A cidade é configuração e dados, não código. Veja como [adaptar para a sua cidade](#adapte-para-a-sua-cidade).
 
 [![Backend](https://github.com/pablosscosta/guia-promocoes/actions/workflows/backend.yml/badge.svg)](https://github.com/pablosscosta/guia-promocoes/actions/workflows/backend.yml)
 [![Frontend](https://github.com/pablosscosta/guia-promocoes/actions/workflows/frontend.yml/badge.svg)](https://github.com/pablosscosta/guia-promocoes/actions/workflows/frontend.yml)
@@ -12,7 +12,13 @@ Plataforma open source de guia de promoções locais, adaptável a qualquer cida
 
 ## Demonstração
 
-A demonstração usa **dados fictícios** de Santarém (PA): os bairros são reais, mas os estabelecimentos e as promoções foram inventados. Para vê-la na sua máquina, siga [Como rodar localmente](#como-rodar-localmente): o pacote `regions/santarem` carrega a cidade inteira com um comando.
+**[guia-promocoes-web.onrender.com](https://guia-promocoes-web.onrender.com)**, com **dados fictícios** de Santarém (PA): os bairros são reais, mas os estabelecimentos e as promoções foram inventados.
+
+![No desktop, o estabelecimento entra com a conta de demonstração e publica uma promoção; no celular, o visitante busca e encontra essa promoção](docs/assets/demo.gif)
+
+- **Painel do estabelecimento:** use a conta de demonstração mostrada na tela de login. O que você criar some sozinho, porque a demo se reseta a cada reinício ([ADR 0008](docs/adr/0008-hospedagem-render.md)).
+- **Primeiro acesso lento:** na hospedagem gratuita, depois de 15 minutos sem uso, a API leva até um minuto para acordar; o site avisa enquanto isso.
+- **Na sua máquina:** siga [Como rodar localmente](#como-rodar-localmente). O vídeo é gravado por um script a partir do app de verdade ([docs/demo](docs/demo/)).
 
 ## Funcionalidades
 
@@ -118,6 +124,29 @@ npm run dev
 ```
 
 O site fica em http://localhost:5173. Ele usa a API em `http://127.0.0.1:8000/api` por padrão; para outro endereço, veja o [`frontend/.env.example`](frontend/.env.example).
+
+## Adapte para a sua cidade
+
+Cada instância atende uma região. O código não muda: a cidade vem de variáveis de ambiente e de um pacote de dados.
+
+1. **Crie o pacote de dados.** Copie [`backend/regions/example/`](backend/regions/example/data.json) para `backend/regions/<sua-cidade>/` e preencha o `data.json` com bairros, categorias, estabelecimentos e promoções. O formato e as validações estão em [backend/regions/README.md](backend/regions/README.md). Para começar sem dados de exemplo, deixe `"establishments": []`: bastam bairros e categorias, e os estabelecimentos se cadastram depois pelo site.
+2. **Configure a região** no `backend/.env`:
+
+   | Variável | O que define | Exemplo |
+   |---|---|---|
+   | `REGION_NAME` | Nome da região no site e no título das páginas | `Santarém` |
+   | `REGION_LOCALE` | Formato de números, preços e datas (tag BCP 47) | `pt-BR` |
+   | `REGION_CURRENCY` | Moeda dos preços (código ISO 4217) | `BRL` |
+   | `REGION_TIME_ZONE` | Fuso usado para saber o que vale "hoje" (banco IANA) | `America/Santarem` |
+   | `REGION_DEMO_NOTICE` | Faixa de aviso no topo; vazio esconde | `Demonstração com dados fictícios…` |
+   | `REGION_MAP_CENTER` | Ponto do mapa para estabelecimentos sem coordenadas; vazio esconde o mapa | `-2.4188,-54.7084` |
+   | `SITE_NAME` | Nome do produto, antes da região | `Guia de Promoções` |
+
+   Os textos da interface estão em português, centralizados em [`frontend/src/i18n/messages.ts`](frontend/src/i18n/messages.ts); `REGION_LOCALE` muda a formatação, não o idioma.
+3. **Carregue a cidade:** `python manage.py load_region regions/<sua-cidade>`. A carga é tudo ou nada e pode rodar de novo sem duplicar.
+4. **Rode ou publique:** siga [Como rodar localmente](#como-rodar-localmente) ou [Como publicar](#como-publicar), trocando `regions/santarem` pelo seu pacote.
+
+O pacote de Santarém ([`backend/regions/santarem/`](backend/regions/santarem/)) é um exemplo completo, inclusive das categorias locais.
 
 ## Testes
 
