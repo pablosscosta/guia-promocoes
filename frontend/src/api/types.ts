@@ -9,6 +9,8 @@ export interface RegionSettings {
   demo_notice: string;
   /** Fallback point for establishments without coordinates; null when not configured. */
   map_center: { latitude: number; longitude: number } | null;
+  /** Public demo account shown on the login page; null outside demonstration instances. */
+  demo_login: { username: string; password: string } | null;
 }
 
 export interface Category {

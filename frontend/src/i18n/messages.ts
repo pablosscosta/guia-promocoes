@@ -16,6 +16,8 @@ export const messages = {
   },
   common: {
     loading: "Carregando…",
+    wakingUp:
+      "Acordando o servidor… Na hospedagem gratuita, o primeiro acesso depois de um tempo parado pode levar até um minuto.",
     loadError: "Não foi possível carregar os dados.",
     retry: "Tentar de novo",
     save: "Salvar",
@@ -96,6 +98,10 @@ export const messages = {
     registering: "Criando conta…",
     hasAccount: "Já tem conta?",
     merchantOnly: "Esta conta não tem estabelecimento vinculado ao painel.",
+    demoTitle: "Conta de demonstração",
+    demoText:
+      "Para conhecer o painel do estabelecimento, use esta conta. Os dados são fictícios e se reiniciam sozinhos.",
+    demoButton: "Entrar com a conta de demonstração",
   },
   establishmentForm: {
     section: "Estabelecimento",

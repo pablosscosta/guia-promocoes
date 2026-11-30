@@ -8,11 +8,13 @@ import { PageTitle } from "../components/PageTitle";
 import { messages } from "../i18n/messages";
 import { formErrorMessage } from "../lib/errors";
 import { readText } from "../lib/forms";
+import { useRegion } from "../region/context";
 
 const text = messages.auth;
 
 export function LoginPage() {
   const { user, login } = useAuth();
+  const { region } = useRegion();
   const location = useLocation();
   const [error, setError] = useState<string | undefined>();
   const [pending, setPending] = useState(false);
@@ -22,13 +24,11 @@ export function LoginPage() {
     return <Navigate to={redirectTarget(location.state)} replace />;
   }
 
-  const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const data = new FormData(event.currentTarget);
+  const attemptLogin = async (username: string, password: string) => {
     setPending(true);
     setError(undefined);
     try {
-      await login(readText(data, "username"), readText(data, "password"));
+      await login(username, password);
     } catch (caught) {
       setError(
         caught instanceof ApiError && caught.status === 401
@@ -38,6 +38,12 @@ export function LoginPage() {
     } finally {
       setPending(false);
     }
+  };
+
+  const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    await attemptLogin(readText(data, "username"), readText(data, "password"));
   };
 
   return (
@@ -58,6 +64,13 @@ export function LoginPage() {
           {text.submitLogin}
         </SubmitButton>
       </form>
+      {region.demo_login !== null && (
+        <DemoLogin
+          login={region.demo_login}
+          pending={pending}
+          onUse={(username, password) => void attemptLogin(username, password)}
+        />
+      )}
       <p className="mt-6 text-sm text-muted">
         {text.noAccount}{" "}
         <Link to="/cadastro" className="font-medium text-brand-700 hover:underline">
@@ -65,6 +78,43 @@ export function LoginPage() {
         </Link>
       </p>
     </div>
+  );
+}
+
+interface DemoLoginProps {
+  login: { username: string; password: string };
+  pending: boolean;
+  onUse: (username: string, password: string) => void;
+}
+
+/** Shown only on demonstration instances, so visitors can try the merchant panel. */
+function DemoLogin({ login, pending, onUse }: DemoLoginProps) {
+  return (
+    <section
+      aria-labelledby="demo-login-title"
+      className="mt-6 rounded-xl border border-accent-500/40 bg-accent-500/10 p-4"
+    >
+      <h2 id="demo-login-title" className="font-semibold">
+        {text.demoTitle}
+      </h2>
+      <p className="mt-1 text-sm text-muted">{text.demoText}</p>
+      <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-2 text-sm">
+        <dt>{text.username}:</dt>
+        <dd className="font-medium whitespace-nowrap">{login.username}</dd>
+        <dt>{text.password}:</dt>
+        <dd className="font-medium whitespace-nowrap">{login.password}</dd>
+      </dl>
+      <button
+        type="button"
+        disabled={pending}
+        onClick={() => {
+          onUse(login.username, login.password);
+        }}
+        className="mt-3 min-h-11 w-full rounded-md border border-brand-700 px-4 text-sm font-semibold text-brand-700 hover:bg-brand-50 disabled:opacity-60"
+      >
+        {text.demoButton}
+      </button>
+    </section>
   );
 }
 

@@ -10,6 +10,12 @@ class MapPoint:
 
 
 @dataclass(frozen=True)
+class DemoLogin:
+    username: str
+    password: str
+
+
+@dataclass(frozen=True)
 class RegionSettings:
     """What makes one deployment specific to its city or region."""
 
@@ -20,6 +26,7 @@ class RegionSettings:
     time_zone: str
     demo_notice: str
     map_center: MapPoint | None
+    demo_login: DemoLogin | None
 
 
 def get_region_settings() -> RegionSettings:
@@ -33,4 +40,12 @@ def get_region_settings() -> RegionSettings:
         map_center=None
         if settings.REGION_MAP_CENTER is None
         else MapPoint(*settings.REGION_MAP_CENTER),
+        demo_login=_demo_login(),
     )
+
+
+def _demo_login() -> DemoLogin | None:
+    """Only when both are set: a password is never shown unless a demo login was chosen."""
+    if settings.DEMO_LOGIN_USERNAME and settings.DEMO_MERCHANT_PASSWORD:
+        return DemoLogin(settings.DEMO_LOGIN_USERNAME, settings.DEMO_MERCHANT_PASSWORD)
+    return None

@@ -113,6 +113,11 @@ REGION_CURRENCY = env.get_str("REGION_CURRENCY", default="BRL")
 REGION_DEMO_NOTICE = env.get_optional_str("REGION_DEMO_NOTICE")
 # Fallback map point for establishments without coordinates (e.g. the city center).
 REGION_MAP_CENTER = env.get_optional_coordinates("REGION_MAP_CENTER")
+
+# Public demo login shown on the login page. Exposed only when the username is set explicitly:
+# use it for demonstration instances whose data is fictitious and reset automatically.
+DEMO_LOGIN_USERNAME = env.get_optional_str("DEMO_LOGIN_USERNAME")
+DEMO_MERCHANT_PASSWORD = env.get_optional_str("DEMO_MERCHANT_PASSWORD")
 TIME_ZONE = env.get_str("REGION_TIME_ZONE", default="America/Sao_Paulo")
 LANGUAGE_CODE = REGION_LOCALE.lower()
 USE_I18N = True
