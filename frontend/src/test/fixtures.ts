@@ -17,6 +17,7 @@ export const region: RegionSettings = {
   time_zone: "America/Sao_Paulo",
   demo_notice: "",
   map_center: null,
+  demo_login: null,
 };
 
 export const categories: Category[] = [

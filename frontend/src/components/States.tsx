@@ -1,12 +1,37 @@
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 import { messages } from "../i18n/messages";
 
-export function LoadingState() {
+/** After this long, a loading screen may explain why it is taking a while. */
+export const SLOW_LOADING_MS = 3000;
+
+interface LoadingStateProps {
+  /** Shown when loading takes longer than SLOW_LOADING_MS, e.g. a server waking up. */
+  slowHint?: string | undefined;
+}
+
+export function LoadingState({ slowHint }: LoadingStateProps) {
+  const [slow, setSlow] = useState(false);
+
+  useEffect(() => {
+    if (slowHint === undefined) {
+      return;
+    }
+    const timer = setTimeout(() => {
+      setSlow(true);
+    }, SLOW_LOADING_MS);
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [slowHint]);
+
   return (
-    <p role="status" className="py-12 text-center text-muted">
-      {messages.common.loading}
-    </p>
+    <div role="status" className="py-12 text-center text-muted">
+      <p>{messages.common.loading}</p>
+      {slow && slowHint !== undefined && (
+        <p className="mx-auto mt-2 max-w-sm text-sm">{slowHint}</p>
+      )}
+    </div>
   );
 }
 

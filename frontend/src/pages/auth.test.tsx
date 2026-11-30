@@ -81,6 +81,40 @@ describe("login", () => {
   });
 });
 
+describe("demo login", () => {
+  it("is offered on demonstration instances and opens the panel", async () => {
+    useMerchantApi();
+    server.use(
+      http.get(url("/config/"), () =>
+        HttpResponse.json({
+          ...fixtures.region,
+          demo_login: { username: "bardaorla", password: "Senha-correta-123" },
+        }),
+      ),
+    );
+    const { user } = renderApp("/entrar");
+
+    const demo = await screen.findByRole("region", { name: "Conta de demonstração" });
+    expect(within(demo).getByText("bardaorla")).toBeInTheDocument();
+    expect(within(demo).getByText("Senha-correta-123")).toBeInTheDocument();
+    await user.click(
+      within(demo).getByRole("button", { name: "Entrar com a conta de demonstração" }),
+    );
+
+    expect(
+      await screen.findByRole("heading", { level: 1, name: "Meu painel" }),
+    ).toBeInTheDocument();
+  });
+
+  it("is not shown outside demonstration instances", async () => {
+    renderApp("/entrar");
+
+    await screen.findByRole("heading", { name: "Entrar no painel" });
+
+    expect(screen.queryByRole("region", { name: "Conta de demonstração" })).not.toBeInTheDocument();
+  });
+});
+
 describe("sign-up", () => {
   async function fillForm(user: ReturnType<typeof renderApp>["user"]) {
     await user.type(await screen.findByLabelText("Usuário"), "bardaorla");

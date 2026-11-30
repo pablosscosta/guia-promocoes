@@ -27,12 +27,25 @@ class TestRegionSettingsEndpoint:
             "time_zone": "America/Santarem",
             "demo_notice": "Dados fictícios.",
             "map_center": {"latitude": -2.4431, "longitude": -54.7083},
+            "demo_login": None,
         }
 
     def test_demo_notice_and_map_center_are_empty_by_default(self, api_client: APIClient) -> None:
         body = api_client.get("/api/config/").json()
 
-        assert (body["demo_notice"], body["map_center"]) == ("", None)
+        assert (body["demo_notice"], body["map_center"], body["demo_login"]) == ("", None, None)
+
+    def test_exposes_demo_login_only_when_a_username_is_chosen(
+        self, api_client: APIClient, settings: Settings
+    ) -> None:
+        settings.DEMO_MERCHANT_PASSWORD = "Senha-demo-publica-1"
+        assert api_client.get("/api/config/").json()["demo_login"] is None
+
+        settings.DEMO_LOGIN_USERNAME = "demo-mare-mansa"
+        assert api_client.get("/api/config/").json()["demo_login"] == {
+            "username": "demo-mare-mansa",
+            "password": "Senha-demo-publica-1",
+        }
 
     def test_ignores_invalid_credentials(self, api_client: APIClient) -> None:
         api_client.credentials(HTTP_AUTHORIZATION="Bearer expired-or-invalid")

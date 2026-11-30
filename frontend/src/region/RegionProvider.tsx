@@ -39,7 +39,8 @@ export function RegionProvider({ children }: { children: ReactNode }) {
     );
   }
   if (value === null) {
-    return <LoadingState />;
+    // The first request of a visit: on a free host the API may be waking up.
+    return <LoadingState slowHint={messages.common.wakingUp} />;
   }
   return <RegionContext value={value}>{children}</RegionContext>;
 }
