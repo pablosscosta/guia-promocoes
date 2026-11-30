@@ -4,7 +4,7 @@ O que ficou fora do MVP, em ordem aproximada de prioridade.
 
 ## Próximo
 
-- [ ] **Deploy da demonstração de Santarém**: frontend no Netlify, API e PostgreSQL num host com plano gratuito (a escolher, conferindo os preços atuais).
+- [ ] **Publicar a demonstração de Santarém** no Render ([ADR 0008](docs/adr/0008-hospedagem-render.md)) e incluir o link e um GIF no README.
 - [ ] **Imagens de produto e de estabelecimento**: upload validado (tipo, tamanho, redimensionamento) e armazenamento de objetos, porque hosts gratuitos apagam arquivos locais a cada deploy. Até lá, cards e página do estabelecimento mostram um espaço reservado ("Imagem do produto", "Imagem do estabelecimento") do mesmo tamanho da foto.
 
 ## Depois

@@ -134,6 +134,21 @@ cd frontend && npm test
 
 No GitHub Actions, cada PR que altera o backend roda lint, formatação, checks do Django, migrações pendentes e testes; cada PR que altera o frontend roda formatação, lint, testes e build (com checagem de tipos). PRs só de documentação não disparam o CI.
 
+## Como publicar
+
+A demonstração roda no plano gratuito do [Render](https://render.com), descrita em [`render.yaml`](render.yaml) ([ADR 0008](docs/adr/0008-hospedagem-render.md)):
+
+- **`guia-promocoes-web`:** o frontend como site estático.
+- **`guia-promocoes-api`:** o Django com `gunicorn`. O banco é SQLite no disco temporário do serviço: a cada início, o serviço migra o banco e carrega o pacote de região, então a demo se reseta sozinha a cada deploy ou depois de 15 minutos sem acesso.
+
+Para publicar a sua cidade:
+
+1. Faça um fork e, no Render, crie um **Blueprint** apontando para o repositório.
+2. No `render.yaml`, ajuste as variáveis `REGION_*`, o pacote em `load_region` e os endereços (`DJANGO_ALLOWED_HOSTS`, `DJANGO_CSRF_TRUSTED_ORIGINS`, `CORS_ALLOWED_ORIGINS` e `VITE_API_URL`) para os nomes dos seus serviços.
+3. Para uma instância com dados reais, troque o SQLite temporário por um PostgreSQL e remova `DEMO_LOGIN_USERNAME`, que exibe a conta de demonstração na tela de login.
+
+No plano gratuito, a API dorme depois de 15 minutos sem acesso e leva cerca de um minuto para acordar; o site avisa quando isso acontece.
+
 ## Decisões e aprendizados
 
 - **A cidade é configuração e dados, não código.** Separar o que muda por região (variáveis e pacote) do produto permitiu montar a demonstração de Santarém sem uma linha específica da cidade no código. Até as categorias são locais: em Santarém, açaí batido é refeição, e o congelado é sorvete ([ADR 0001](docs/adr/0001-uma-instancia-por-regiao.md), [ADR 0002](docs/adr/0002-pacote-de-regiao.md)).
@@ -141,10 +156,11 @@ No GitHub Actions, cada PR que altera o backend roda lint, formatação, checks 
 - **Mostrar a data em que a promoção realmente vale.** Uma promoção de fim de semana "até quarta, 27/01" na prática termina no domingo, dia 24; o card mostra "Até dom., 24/01/2027".
 - **Sessão JWT com renovação única.** Como o refresh token é rotacionado, duas renovações simultâneas se anulariam; o cliente compartilha uma só ([ADR 0004](docs/adr/0004-autenticacao-jwt.md)).
 - **Busca sem acentos portável.** Um texto normalizado por registro funciona igual no SQLite e no PostgreSQL, ao contrário da extensão `unaccent` ([ADR 0005](docs/adr/0005-busca-sem-acentos.md)).
+- **Demonstração de custo zero que se reseta sozinha.** No Render gratuito, o disco é apagado a cada reinício; em vez de lutar contra isso, a API recria o banco a partir do pacote de região ao iniciar, e ninguém deixa conteúdo permanente na demo ([ADR 0008](docs/adr/0008-hospedagem-render.md)).
 
 ## Próximos passos
 
-O que ficou fora do MVP está no [ROADMAP.md](ROADMAP.md). Os principais itens: deploy da demonstração, imagens de produto, categoria por promoção e mapa opcional.
+O que ficou fora do MVP está no [ROADMAP.md](ROADMAP.md). Os principais itens: upload de fotos de produto e de estabelecimento, mapa real com localização marcada pelo lojista e categoria por promoção.
 
 ## Licença
 

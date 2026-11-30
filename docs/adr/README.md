@@ -11,3 +11,4 @@ Cada arquivo registra uma decisão: o contexto, o que foi decidido, as alternati
 | [0005](0005-busca-sem-acentos.md) | Busca sem acentos com texto normalizado |
 | [0006](0006-stack-do-frontend.md) | Stack do frontend |
 | [0007](0007-mapa-embutido.md) | Mapa embutido do OpenStreetMap, sem biblioteca |
+| [0008](0008-hospedagem-render.md) | Demonstração no Render gratuito, com banco que se reseta sozinho |

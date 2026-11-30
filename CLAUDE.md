@@ -8,6 +8,7 @@ Template open source de guia de promoções locais. Cada deploy atende **uma reg
 - **Frontend** (`frontend/`): React 19, TypeScript strict, Vite, React Router, TanStack Query, Tailwind CSS 4.
 - **Testes**: pytest + pytest-django no backend; Vitest + Testing Library + MSW no frontend.
 - **Qualidade**: Ruff no backend; ESLint (com tipos) + Prettier no frontend. CI no GitHub Actions para cada lado.
+- **Hospedagem**: demonstração no Render gratuito (`render.yaml`): site estático + API com SQLite temporário que se reseta a cada início (ADR 0008).
 
 ## Comandos
 
