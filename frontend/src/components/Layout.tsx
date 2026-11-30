@@ -1,5 +1,5 @@
 import { useId, useState, type MouseEvent } from "react";
-import { Link, NavLink, Outlet, useNavigate } from "react-router";
+import { Link, NavLink, Outlet, ScrollRestoration, useNavigate } from "react-router";
 
 import { useAuth } from "../auth/context";
 import { messages } from "../i18n/messages";
@@ -68,6 +68,8 @@ export function Layout() {
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 md:py-8">
         <Outlet />
       </main>
+      {/* New pages open at the top; back and forward return to where the visitor was. */}
+      <ScrollRestoration />
       <footer className="border-t border-line bg-white py-6 text-center text-sm text-muted">
         {siteTitle}
       </footer>
