@@ -1,6 +1,6 @@
 # Guia de Promoções
 
-Plataforma open source de guia de promoções locais, adaptável a qualquer cidade: estabelecimentos publicam suas ofertas e o público encontra o que vale hoje, perto de casa. A cidade é configuração e dados, não código. Veja como [adaptar para a sua cidade](#adapte-para-a-sua-cidade).
+Template open source de guia de promoções locais: estabelecimentos publicam suas ofertas e o público encontra o que vale hoje, perto de casa. A cidade é configuração e dados, não código. Veja como [adaptar para a sua cidade](#adapte-para-a-sua-cidade).
 
 [![Backend](https://github.com/pablosscosta/guia-promocoes/actions/workflows/backend.yml/badge.svg)](https://github.com/pablosscosta/guia-promocoes/actions/workflows/backend.yml)
 [![Frontend](https://github.com/pablosscosta/guia-promocoes/actions/workflows/frontend.yml/badge.svg)](https://github.com/pablosscosta/guia-promocoes/actions/workflows/frontend.yml)
