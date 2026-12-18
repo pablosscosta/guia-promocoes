@@ -151,17 +151,19 @@ O pacote de Santarém ([`backend/regions/santarem/`](backend/regions/santarem/))
 ## Testes
 
 ```bash
-cd backend && pytest
+cd backend && pytest --cov
 ```
 
 ```bash
-cd frontend && npm test
+cd frontend && npm run test:coverage
 ```
+
+Os dois comandos medem a cobertura e falham abaixo de 70% (sem a medição: `pytest` e `npm test`).
 
 - **Backend:** regras dos modelos e constraints do banco; permissões (anônimo, lojista, staff) e isolamento entre estabelecimentos; cadastro atômico, rotação e revogação de tokens e limite de tentativas; filtros, paginação (inclusive página fora do intervalo) e limite de queries por listagem; busca sem acentos; carga de pacotes, com um teste que valida **todos** os pacotes em `regions/`.
 - **Frontend:** fluxos do usuário com a API simulada pelo MSW: filtros pela URL, login com retorno à página pedida, cadastro com erros nos campos, criação, edição e exclusão no painel, renovação de token compartilhada entre requisições, e formatação por região (inclusive em outra moeda e idioma).
 
-No GitHub Actions, cada PR que altera o backend roda lint, formatação, checks do Django, migrações pendentes e testes; cada PR que altera o frontend roda formatação, lint, testes e build (com checagem de tipos). PRs só de documentação não disparam o CI.
+No GitHub Actions, cada PR que altera o backend roda lint, formatação, checks do Django, migrações pendentes e testes com cobertura mínima de 70%; cada PR que altera o frontend roda formatação, lint, testes com cobertura mínima de 70% e build (com checagem de tipos). PRs só de documentação não disparam o CI.
 
 ## Como publicar
 

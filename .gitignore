@@ -16,6 +16,7 @@ db.sqlite3
 # Ignorar caches de ferramentas e arquivos estáticos coletados
 .ruff_cache/
 .pytest_cache/
+.coverage
 staticfiles/
 
 # Ignorar Node modules

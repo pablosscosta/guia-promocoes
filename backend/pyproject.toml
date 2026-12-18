@@ -22,3 +22,21 @@ ignore = ["RUF012"]
 DJANGO_SETTINGS_MODULE = "guia_de_promocoes.settings_test"
 python_files = ["test_*.py"]
 addopts = "--strict-markers"
+
+[tool.coverage.run]
+source = ["."]
+omit = [
+    ".venv/*",
+    "*/migrations/*",
+    "*/tests/*",
+    "conftest.py",
+    "manage.py",
+    "guia_de_promocoes/asgi.py",
+    "guia_de_promocoes/wsgi.py",
+    "guia_de_promocoes/settings_test.py",
+]
+
+[tool.coverage.report]
+fail_under = 70
+skip_covered = true
+show_missing = true

@@ -42,5 +42,5 @@ jobs:
       - name: Migrações pendentes
         run: python manage.py makemigrations --check --dry-run
 
-      - name: Testes
-        run: pytest
+      - name: Testes com cobertura (mínimo de 70%)
+        run: pytest --cov
