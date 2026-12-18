@@ -15,7 +15,7 @@ A página do estabelecimento deve mostrar onde ele fica. Os estabelecimentos da 
 
 ## Alternativas
 
-- **Biblioteca de mapas (Leaflet, MapLibre GL):** interativa e mais detalhada, mas é uma dependência e uma camada de código a mais para um único pino que, na demo, é ilustrativo. Fica para quando houver localização real ([ROADMAP](../../ROADMAP.md)).
+- **Biblioteca de mapas (Leaflet, MapLibre GL):** interativa e mais detalhada, mas é uma dependência e uma camada de código a mais para um único pino que, na demo, é ilustrativo. Fica para quando houver localização real ([ROADMAP](../ROADMAP.md)).
 - **Imagem estática do mapa:** exigiria um serviço de mapas estáticos, geralmente com chave de API.
 - **Sem mapa até ter coordenadas reais:** a página perderia a referência de localização na demonstração.
 

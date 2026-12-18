@@ -189,7 +189,7 @@ No plano gratuito, a API dorme depois de 15 minutos sem acesso e leva cerca de u
 
 ## Próximos passos
 
-O que ficou fora do MVP está no [ROADMAP.md](ROADMAP.md). Os principais itens: upload de fotos de produto e de estabelecimento, mapa real com localização marcada pelo lojista e categoria por promoção.
+O que ficou fora do MVP está no [roadmap](docs/ROADMAP.md). Os principais itens: upload de fotos de produto e de estabelecimento, mapa real com localização marcada pelo lojista e categoria por promoção.
 
 ## Licença
 
