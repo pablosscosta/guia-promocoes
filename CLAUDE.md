@@ -36,6 +36,7 @@ npm run format:check && npm run lint && npm run test:coverage && npm run build
 - `frontend/src/api`: cliente HTTP, tipos da API e hooks do TanStack Query.
 - `frontend/src/i18n/messages.ts`: todos os textos da interface.
 - `docs/adr/`: decisões de arquitetura.
+- `docs/marca.md`: posicionamento, tom de voz, paleta e ícone (ADR 0009).
 - `docs/ROADMAP.md`: o que foi entregue e os próximos passos, com critérios de aceite.
 
 ## Convenções do projeto
