@@ -4,6 +4,7 @@ import { Link, NavLink, Outlet, ScrollRestoration, useNavigate } from "react-rou
 import { useAuth } from "../auth/context";
 import { messages } from "../i18n/messages";
 import { useRegion } from "../region/context";
+import { BrandIcon } from "./BrandIcon";
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
   `flex min-h-11 items-center rounded-md px-3 text-base font-medium md:text-sm ${
@@ -32,11 +33,22 @@ export function Layout() {
       )}
       <header className="border-b border-line bg-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-3 px-4 py-2 md:py-3">
+          {/* On phones the city goes under the name, so the brand and "Menu" share one row. The
+              label keeps the full "name - city" for screen readers, since the separator is hidden
+              there. */}
           <Link
             to="/"
-            className="flex min-h-11 items-center text-base font-bold text-brand-700 md:text-lg"
+            aria-label={siteTitle}
+            className="flex min-h-11 min-w-0 flex-1 items-center gap-2 font-bold text-brand-700 md:flex-none"
           >
-            {siteTitle}
+            <BrandIcon className="size-8 shrink-0" />
+            <span className="flex min-w-0 flex-col leading-tight md:flex-row md:items-baseline md:gap-1.5 md:text-lg">
+              <span className="truncate">{region.site_name}</span>
+              <span className="truncate text-xs font-medium text-muted md:text-lg md:font-bold md:text-brand-700">
+                <span className="hidden md:inline">{messages.site.separator.trimStart()}</span>
+                {region.region_name}
+              </span>
+            </span>
           </Link>
           <button
             type="button"
@@ -45,7 +57,7 @@ export function Layout() {
             onClick={() => {
               setMenuOpen(!menuOpen);
             }}
-            className="min-h-11 rounded-md border border-line px-4 text-sm font-medium md:hidden"
+            className="min-h-11 shrink-0 rounded-md border border-line px-4 text-sm font-medium md:hidden"
           >
             {messages.nav.menu}
           </button>

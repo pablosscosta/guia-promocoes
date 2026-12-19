@@ -1,8 +1,13 @@
 /** Every user-facing text lives here, so translating the interface means editing one file. */
+/** Between the site name and the region: "Guia de Promoções - Santarém". */
+const SITE_SEPARATOR = " - ";
+
 export const messages = {
   site: {
     /** "Guia de Promoções - Santarém": product name plus the region it serves. */
-    title: (siteName: string, regionName: string) => `${siteName} - ${regionName}`,
+    title: (siteName: string, regionName: string) => `${siteName}${SITE_SEPARATOR}${regionName}`,
+    /** Also drawn in the header on larger screens, where name and region share a line. */
+    separator: SITE_SEPARATOR,
   },
   nav: {
     promotions: "Promoções",
