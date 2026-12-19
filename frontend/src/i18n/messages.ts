@@ -4,6 +4,8 @@ const SITE_SEPARATOR = " - ";
 
 export const messages = {
   site: {
+    /** Shown when the region settings (and so the configured site name) are unavailable. */
+    product: "Guia de Promoções",
     /** "Guia de Promoções - Santarém": product name plus the region it serves. */
     title: (siteName: string, regionName: string) => `${siteName}${SITE_SEPARATOR}${regionName}`,
     /** Also drawn in the header on larger screens, where name and region share a line. */
@@ -22,8 +24,10 @@ export const messages = {
   common: {
     loading: "Carregando…",
     wakingUp:
-      "Acordando o servidor… Na hospedagem gratuita, o primeiro acesso depois de um tempo parado pode levar até um minuto.",
+      "Acordando o servidor… Na hospedagem gratuita, o primeiro acesso depois de um tempo parado pode levar até dois minutos.",
     loadError: "Não foi possível carregar os dados.",
+    serverUnavailable:
+      "O servidor não respondeu, mesmo depois de tentarmos por cerca de dois minutos. Ele pode estar fora do ar por alguns instantes.",
     retry: "Tentar de novo",
     save: "Salvar",
     saving: "Salvando…",

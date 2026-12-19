@@ -3,7 +3,8 @@ import { useEffect, useMemo, type ReactNode } from "react";
 
 import { api } from "../api/endpoints";
 import { queryKeys } from "../api/queries";
-import { ErrorState, LoadingState } from "../components/States";
+import { LoadingState } from "../components/States";
+import { UnavailableScreen } from "../components/UnavailableScreen";
 import { messages } from "../i18n/messages";
 import { RegionContext } from "./context";
 import { createFormatters } from "./format";
@@ -31,12 +32,9 @@ export function RegionProvider({ children }: { children: ReactNode }) {
     }
   }, [region]);
 
-  if (query.isError) {
-    return (
-      <div className="mx-auto max-w-xl p-8">
-        <ErrorState onRetry={() => void query.refetch()} />
-      </div>
-    );
+  // While a retry runs, show the loading screen so the click on "Tentar de novo" visibly works.
+  if (query.isError && !query.isFetching) {
+    return <UnavailableScreen onRetry={() => void query.refetch()} />;
   }
   if (value === null) {
     // The first request of a visit: on a free host the API may be waking up.
