@@ -139,10 +139,11 @@ async function record(workDir) {
   return { ...files, frame, durationS };
 }
 
-// From the home page to the list, then a search typed without accents ("acai" finds "Açaí").
+// The home page first, long enough to read the main value (today's promotions), then the list and
+// a search typed without accents ("acai" finds "Açaí").
 async function visitorSearches(page, term) {
   if (!page.url().includes("/promocoes")) {
-    await sleep(1500);
+    await sleep(3000);
     await page.getByRole("link", { name: "Ver todas as promoções" }).tap();
   }
   const search = page.getByLabel("Buscar por promoção ou estabelecimento");
@@ -207,13 +208,13 @@ function encode(raw) {
     poster(asset(`${view}.mp4`), asset(`${view}.jpg`));
   }
 
-  // Smaller and with fewer colors than the MP4, so it stays light in the README.
+  // Smaller and with fewer colors than the MP4, so it stays under ~1.5 MB in the README.
   ffmpeg([
     "-i",
     asset("demo.mp4"),
     "-filter_complex",
     "fps=10,scale=1000:-1:flags=lanczos,split[a][b];" +
-      "[a]palettegen=max_colors=128:stats_mode=diff[palette];" +
+      "[a]palettegen=max_colors=96:stats_mode=diff[palette];" +
       "[b][palette]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle",
     "-loop",
     "0",
