@@ -1,13 +1,10 @@
 import { Link } from "react-router";
 
 import type { Establishment } from "../api/types";
-import { messages } from "../i18n/messages";
-import { ImagePlaceholder } from "./ImagePlaceholder";
 
 export function EstablishmentCard({ establishment }: { establishment: Establishment }) {
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-xl border border-line bg-white shadow-sm">
-      <ImagePlaceholder label={messages.images.establishment} />
       <div className="flex flex-1 flex-col p-5">
         <h3 className="text-lg font-semibold">
           <Link

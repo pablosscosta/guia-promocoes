@@ -3,7 +3,6 @@ import { Link } from "react-router";
 import type { Promotion } from "../api/types";
 import { messages } from "../i18n/messages";
 import { useRegion } from "../region/context";
-import { ImagePlaceholder } from "./ImagePlaceholder";
 import { PromotionSchedule } from "./PromotionSchedule";
 
 interface PromotionCardProps {
@@ -18,7 +17,6 @@ export function PromotionCard({ promotion, showEstablishment = true }: Promotion
 
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-xl border border-line bg-white shadow-sm">
-      <ImagePlaceholder label={messages.images.product} />
       <div className="flex flex-1 flex-col p-5">
         <h3 className="text-lg font-semibold">{promotion.title}</h3>
         {showEstablishment && (

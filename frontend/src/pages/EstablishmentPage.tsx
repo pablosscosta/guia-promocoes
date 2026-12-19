@@ -2,8 +2,8 @@ import { useParams } from "react-router";
 
 import { useEstablishment, usePromotions } from "../api/queries";
 import type { Establishment } from "../api/types";
+import { CoverBand } from "../components/CoverBand";
 import { EstablishmentMap } from "../components/EstablishmentMap";
-import { ImagePlaceholder } from "../components/ImagePlaceholder";
 import { PageTitle } from "../components/PageTitle";
 import { PromotionCard } from "../components/PromotionCard";
 import { EmptyState, ErrorState, LoadingState } from "../components/States";
@@ -36,7 +36,7 @@ function EstablishmentDetails({ establishment }: { establishment: Establishment 
     <>
       <PageTitle title={establishment.name} />
       <header className="overflow-hidden rounded-2xl border border-line bg-white">
-        <ImagePlaceholder label={messages.images.establishment} className="md:aspect-[21/9]" />
+        <CoverBand />
         <div className="p-6">
           <h1 className="text-2xl font-bold md:text-3xl">{establishment.name}</h1>
           <p className="mt-1 text-muted">

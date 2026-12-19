@@ -95,15 +95,13 @@ describe("PromotionsPage", () => {
     expect(queries.map((query) => query.get("page"))).toEqual(["99", "1"]);
   });
 
-  it("reserves the space of the dish photo on each card", async () => {
+  it("shows no empty photo frame while promotions have no pictures", async () => {
     renderApp("/promocoes");
 
     const card = (await screen.findByRole("heading", { name: "Happy hour" })).closest("article");
 
-    expect(card?.querySelector("[data-placeholder]")).toHaveAttribute(
-      "data-placeholder",
-      "Imagem do produto",
-    );
+    expect(card?.firstElementChild).toHaveTextContent("Happy hour");
+    expect(screen.queryByText(/Imagem do produto/)).not.toBeInTheDocument();
   });
 
   it("explains an empty result", async () => {

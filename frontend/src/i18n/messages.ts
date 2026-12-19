@@ -160,10 +160,6 @@ export const messages = {
       `Localização ilustrativa: o mapa mostra o centro de ${region}, não o endereço do estabelecimento.`,
     open: "Ver mapa maior",
   },
-  images: {
-    product: "Imagem do produto",
-    establishment: "Imagem do estabelecimento",
-  },
   notFound: {
     title: "Página não encontrada",
     text: "O endereço pode estar errado ou a página foi removida.",
