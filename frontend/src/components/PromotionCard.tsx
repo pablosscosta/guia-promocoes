@@ -2,6 +2,7 @@ import { Link } from "react-router";
 
 import type { Promotion } from "../api/types";
 import { messages } from "../i18n/messages";
+import { discountPercent } from "../lib/discount";
 import { useRegion } from "../region/context";
 import { PromotionSchedule } from "./PromotionSchedule";
 
@@ -14,6 +15,7 @@ interface PromotionCardProps {
 export function PromotionCard({ promotion, showEstablishment = true }: PromotionCardProps) {
   const { format } = useRegion();
   const { establishment } = promotion;
+  const discount = discountPercent(promotion.regular_price, promotion.promo_price);
 
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-xl border border-line bg-white shadow-sm">
@@ -35,7 +37,7 @@ export function PromotionCard({ promotion, showEstablishment = true }: Promotion
         )}
         <div className="mt-auto pt-4">
           {promotion.promo_price !== null && (
-            <p className="flex items-baseline gap-2">
+            <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
               {promotion.regular_price !== null && (
                 <span className="text-sm text-muted line-through">
                   <span className="sr-only">{messages.promotions.from} </span>
@@ -46,6 +48,14 @@ export function PromotionCard({ promotion, showEstablishment = true }: Promotion
                 <span className="sr-only">{messages.promotions.for} </span>
                 {format.price(promotion.promo_price)}
               </span>
+              {discount !== null && (
+                <span className="self-center rounded-full bg-accent-500 px-2 py-0.5 text-sm font-bold text-ink">
+                  <span aria-hidden="true">{format.percent(-discount)}</span>
+                  <span className="sr-only">
+                    {messages.promotions.discount(format.percent(discount))}
+                  </span>
+                </span>
+              )}
             </p>
           )}
           <PromotionSchedule promotion={promotion} />

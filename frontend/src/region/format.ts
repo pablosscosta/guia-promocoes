@@ -10,6 +10,8 @@ export interface Formatters {
   /** "dom., 24/01/2027": the date with its weekday. */
   dayAndDate: (isoDate: string) => string;
   weekdays: (days: number[]) => string;
+  /** "21%": a whole percentage in the region's format. */
+  percent: (value: number) => string;
 }
 
 /**
@@ -32,6 +34,10 @@ export function createFormatters(region: Pick<RegionSettings, "locale" | "curren
   });
   const list = new Intl.ListFormat(region.locale, { style: "short", type: "conjunction" });
   const shortNames = weekdayNames(region.locale, "short");
+  const percent = new Intl.NumberFormat(region.locale, {
+    style: "percent",
+    maximumFractionDigits: 0,
+  });
 
   return {
     price: (value) => currency.format(Number(value)),
@@ -39,6 +45,7 @@ export function createFormatters(region: Pick<RegionSettings, "locale" | "curren
     dayAndDate: (isoDate) => dayAndDate.format(calendarDay(isoDate)),
     weekdays: (days) =>
       list.format([...days].sort((a, b) => a - b).map((day) => shortNames[day] ?? "")),
+    percent: (value) => percent.format(value / 100),
   };
 }
 

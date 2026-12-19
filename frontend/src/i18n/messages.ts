@@ -61,6 +61,8 @@ export const messages = {
     from: "de",
     for: "por",
     everyDay: "Todos os dias",
+    /** Read instead of the "-21%" badge. */
+    discount: (percent: string) => `${percent} de desconto`,
     startsOn: (date: string) => `A partir de ${date}`,
     until: (date: string) => `Até ${date}`,
     at: "em",

@@ -33,6 +33,11 @@ describe("createFormatters", () => {
   it("lists weekdays in order, joined the way the locale does", () => {
     expect(brazil.weekdays([4, 3])).toMatch(/^qui\.? e sex\.?$/);
   });
+
+  it("formats percentages the way the region does", () => {
+    expect(brazil.percent(21)).toBe("21%");
+    expect(brazil.percent(-21)).toBe("-21%");
+  });
 });
 
 describe("weekdayNames", () => {

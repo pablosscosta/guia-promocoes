@@ -1,4 +1,4 @@
-import { screen, waitFor } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { describe, expect, it } from "vitest";
 
@@ -102,6 +102,35 @@ describe("PromotionsPage", () => {
 
     expect(card?.firstElementChild).toHaveTextContent("Happy hour");
     expect(screen.queryByText(/Imagem do produto/)).not.toBeInTheDocument();
+  });
+
+  it("shows the discount, readable by screen readers", async () => {
+    server.use(
+      http.get(url("/promotions/"), () =>
+        HttpResponse.json(
+          fixtures.page([{ ...fixtures.promotion, regular_price: "19.00", promo_price: "15.00" }]),
+        ),
+      ),
+    );
+
+    renderApp("/promocoes");
+
+    const card = (await screen.findByRole("heading", { name: "Happy hour" })).closest("article");
+    expect(card).toHaveTextContent("-21%");
+    expect(within(card as HTMLElement).getByText("21% de desconto")).toHaveClass("sr-only");
+  });
+
+  it("shows no discount when there is no regular price to compare", async () => {
+    server.use(
+      http.get(url("/promotions/"), () =>
+        HttpResponse.json(fixtures.page([{ ...fixtures.promotion, regular_price: null }])),
+      ),
+    );
+
+    renderApp("/promocoes");
+
+    const card = (await screen.findByRole("heading", { name: "Happy hour" })).closest("article");
+    expect(card).not.toHaveTextContent("%");
   });
 
   it("explains an empty result", async () => {
