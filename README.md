@@ -14,7 +14,7 @@ Template open source de guia de promoções locais: estabelecimentos publicam su
 
 **[guia-promocoes-web.onrender.com](https://guia-promocoes-web.onrender.com)**, com **dados fictícios** de Santarém (PA): os bairros são reais, mas os estabelecimentos e as promoções foram inventados.
 
-![No desktop, o estabelecimento entra com a conta de demonstração e publica uma promoção; no celular, o visitante busca e encontra essa promoção](docs/assets/demo.gif)
+![No celular, o visitante vê as promoções válidas hoje e busca "acai"; no desktop, o estabelecimento entra com a conta de demonstração e publica uma promoção; de volta ao celular, o visitante busca e encontra essa promoção, com o preço e o desconto](docs/assets/demo.gif)
 
 - **Painel do estabelecimento:** use a conta de demonstração mostrada na tela de login. O que você criar some sozinho, porque a demo se reseta a cada reinício ([ADR 0008](docs/adr/0008-hospedagem-render.md)).
 - **Primeiro acesso lento:** na hospedagem gratuita, depois de 15 minutos sem uso, a API leva até um minuto para acordar; o site avisa enquanto isso.
