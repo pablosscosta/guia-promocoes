@@ -1,4 +1,5 @@
 import type { RegionSettings } from "../api/types";
+import { messages } from "../i18n/messages";
 
 /** A known Monday, used to ask Intl for localized weekday names. */
 const MONDAY = Date.UTC(2024, 0, 1);
@@ -9,6 +10,7 @@ export interface Formatters {
   date: (isoDate: string) => string;
   /** "dom., 24/01/2027": the date with its weekday. */
   dayAndDate: (isoDate: string) => string;
+  /** "seg. a qua., sex. e sáb.": three or more days in a row become a range. */
   weekdays: (days: number[]) => string;
   /** "21%": a whole percentage in the region's format. */
   percent: (value: number) => string;
@@ -38,15 +40,41 @@ export function createFormatters(region: Pick<RegionSettings, "locale" | "curren
     style: "percent",
     maximumFractionDigits: 0,
   });
+  const dayName = (day: number) => shortNames[day] ?? "";
 
   return {
     price: (value) => currency.format(Number(value)),
     date: (isoDate) => date.format(calendarDay(isoDate)),
     dayAndDate: (isoDate) => dayAndDate.format(calendarDay(isoDate)),
     weekdays: (days) =>
-      list.format([...days].sort((a, b) => a - b).map((day) => shortNames[day] ?? "")),
+      list.format(
+        consecutiveRuns(days)
+          .map((run) =>
+            run.length >= 3
+              ? messages.promotions.dayRange(dayName(run[0] ?? 0), dayName(run.at(-1) ?? 0))
+              : run.map(dayName),
+          )
+          .flat(),
+      ),
     percent: (value) => percent.format(value / 100),
   };
+}
+
+/**
+ * Groups weekdays into runs of consecutive days: [0, 1, 2, 4] becomes [[0, 1, 2], [4]].
+ * The week starts on Monday, as in the API, so Sunday and Monday are not consecutive.
+ */
+export function consecutiveRuns(days: number[]): number[][] {
+  const runs: number[][] = [];
+  for (const day of [...new Set(days)].sort((a, b) => a - b)) {
+    const current = runs.at(-1);
+    if (current !== undefined && current.at(-1) === day - 1) {
+      current.push(day);
+    } else {
+      runs.push([day]);
+    }
+  }
+  return runs;
 }
 
 /** An ISO date (YYYY-MM-DD) as a UTC midnight Date, so formatting never shifts the day. */

@@ -133,6 +133,19 @@ describe("PromotionsPage", () => {
     expect(card).not.toHaveTextContent("%");
   });
 
+  it("shows consecutive days as a range", async () => {
+    server.use(
+      http.get(url("/promotions/"), () =>
+        HttpResponse.json(fixtures.page([{ ...fixtures.promotion, weekdays: [0, 1, 2, 3, 4] }])),
+      ),
+    );
+
+    renderApp("/promocoes");
+
+    const card = (await screen.findByRole("heading", { name: "Happy hour" })).closest("article");
+    expect(card).toHaveTextContent("seg. a sex.");
+  });
+
   it("explains an empty result", async () => {
     server.use(http.get(url("/promotions/"), () => HttpResponse.json(fixtures.page([]))));
 

@@ -61,6 +61,8 @@ export const messages = {
     from: "de",
     for: "por",
     everyDay: "Todos os dias",
+    /** "seg. a sex.": consecutive weekdays. */
+    dayRange: (first: string, last: string) => `${first} a ${last}`,
     /** Read instead of the "-21%" badge. */
     discount: (percent: string) => `${percent} de desconto`,
     startsOn: (date: string) => `A partir de ${date}`,
