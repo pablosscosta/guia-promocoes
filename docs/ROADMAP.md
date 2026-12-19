@@ -26,7 +26,7 @@ O que já foi entregue e o que ficou fora do MVP, em ordem aproximada de priorid
   - O lojista envia a foto pelo painel; a API aceita só JPEG, PNG ou WebP até um tamanho máximo e redimensiona antes de guardar.
   - Arquivo inválido mostra mensagem clara no formulário, sem perder o que já foi preenchido.
   - As imagens ficam num armazenamento de objetos, porque hosts gratuitos apagam arquivos locais a cada deploy; a escolha vira ADR.
-  - Sem foto, cards e página do estabelecimento continuam com o espaço reservado do mesmo tamanho.
+  - Sem foto, o card fica sem imagem e a página do estabelecimento usa a faixa baixa da marca ([spec 0001](specs/0001-apresentacao-do-produto.md)).
 
 ## Depois
 

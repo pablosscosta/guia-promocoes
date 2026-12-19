@@ -61,6 +61,10 @@ export const messages = {
     from: "de",
     for: "por",
     everyDay: "Todos os dias",
+    /** "seg. a sex.": consecutive weekdays. */
+    dayRange: (first: string, last: string) => `${first} a ${last}`,
+    /** Read instead of the "-21%" badge. */
+    discount: (percent: string) => `${percent} de desconto`,
     startsOn: (date: string) => `A partir de ${date}`,
     until: (date: string) => `Até ${date}`,
     at: "em",
@@ -159,10 +163,6 @@ export const messages = {
     illustrative: (region: string) =>
       `Localização ilustrativa: o mapa mostra o centro de ${region}, não o endereço do estabelecimento.`,
     open: "Ver mapa maior",
-  },
-  images: {
-    product: "Imagem do produto",
-    establishment: "Imagem do estabelecimento",
   },
   notFound: {
     title: "Página não encontrada",
