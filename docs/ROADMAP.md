@@ -11,17 +11,10 @@ O que já foi entregue e o que ficou fora do MVP, em ordem aproximada de priorid
 - [x] **Filtros por dia e data e navegação no celular.**
 - [x] **Espaço para fotos e mapa embutido** na página do estabelecimento ([ADR 0007](adr/0007-mapa-embutido.md)).
 - [x] **Demonstração no ar** no Render gratuito, com banco que se reseta sozinho ([ADR 0008](adr/0008-hospedagem-render.md)).
+- [x] **Apresentação do produto**: cards sem espaço reservado e com desconto, dias em intervalo, cabeçalho com ícone numa linha no celular, tela de erro com a marca e prévia de link ([spec 0001](specs/0001-apresentacao-do-produto.md)).
 
 ## Próximo
 
-- [ ] **Apresentação do produto** (avaliação de design de 18/12/2026; seguir o [guia de marca](marca.md))
-  - Sem foto, os cards de promoção não mostram o espaço reservado "Imagem do produto"; a página do estabelecimento usa uma faixa baixa no lugar.
-  - O card mostra o desconto ("-21%") quando há preço normal e promocional.
-  - Se a API não responde, a tela de erro mantém o cabeçalho com o nome do produto, explica o que houve e tenta de novo sozinha por mais tempo.
-  - No celular (360 px), o nome do site e o botão "Menu" cabem numa linha.
-  - O `index.html` tem `og:title`, `og:description` e `og:image` (1200×630) com a frase do guia de marca.
-  - O ícone de etiqueta aparece ao lado do nome no cabeçalho.
-  - Dias seguidos aparecem como intervalo ("seg. a sex.").
 - [ ] **Imagens de produto e de estabelecimento**
   - O lojista envia a foto pelo painel; a API aceita só JPEG, PNG ou WebP até um tamanho máximo e redimensiona antes de guardar.
   - Arquivo inválido mostra mensagem clara no formulário, sem perder o que já foi preenchido.

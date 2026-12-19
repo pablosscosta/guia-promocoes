@@ -71,6 +71,18 @@ Uma **etiqueta de preço** com furo, em traço branco sobre um quadrado arredond
 - Legível a 16 px e funciona em uma cor só (o traço sozinho, em `brand-700`, sobre fundo claro).
 - Não acrescente texto, sombra nem degradê ao ícone.
 
+## Prévia de link
+
+Quem compartilha o link do app vê a prévia definida no [`index.html`](../frontend/index.html): título "Guia de Promoções", a frase de quem conhece o projeto e a imagem [`og-image.png`](../frontend/public/og-image.png) (1200×630). O título não leva a cidade porque o `index.html` é estático e a cidade só chega pela API.
+
+A imagem nasce de [`marca/og-image.html`](marca/og-image.html), com as cores e o ícone daqui. Depois de mudar o HTML, regere o PNG (na raiz do repositório, com o Google Chrome ou o Chromium instalado):
+
+```bash
+google-chrome --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --screenshot=frontend/public/og-image.png "file://$PWD/docs/marca/og-image.html"
+```
+
+O endereço absoluto da imagem vem da variável de build `VITE_SITE_URL` (no `render.yaml`).
+
 ## Imagens e demonstração
 
 - Prints, GIF e vídeo usam só os dados fictícios do pacote de Santarém; nunca dados de comércios reais.

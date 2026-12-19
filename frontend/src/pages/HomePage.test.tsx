@@ -1,5 +1,5 @@
 import { screen } from "@testing-library/react";
-import { http, HttpResponse } from "msw";
+import { delay, http, HttpResponse } from "msw";
 import { describe, expect, it } from "vitest";
 
 import * as fixtures from "../test/fixtures";
@@ -48,6 +48,41 @@ describe("HomePage", () => {
     renderApp("/");
 
     expect(await screen.findByRole("button", { name: "Tentar de novo" })).toBeInTheDocument();
+    expect(screen.getByRole("banner")).toHaveTextContent("Guia de Promoções");
+    expect(screen.getByRole("alert")).toHaveTextContent(/O servidor não respondeu/);
+  });
+
+  it("shows that a new attempt is running after clicking retry", async () => {
+    server.use(
+      http.get(url("/config/"), async () => {
+        await delay(100);
+        return HttpResponse.json(null, { status: 503 });
+      }),
+    );
+    const { user } = renderApp("/");
+
+    await user.click(await screen.findByRole("button", { name: "Tentar de novo" }));
+
+    expect(await screen.findByRole("status")).toHaveTextContent("Carregando");
+    expect(await screen.findByRole("button", { name: "Tentar de novo" })).toBeInTheDocument();
+  });
+
+  it("opens the site once the API answers a new attempt", async () => {
+    let available = false;
+    server.use(
+      http.get(url("/config/"), () =>
+        available ? HttpResponse.json(fixtures.region) : HttpResponse.json(null, { status: 503 }),
+      ),
+    );
+    const { user } = renderApp("/");
+
+    const retry = await screen.findByRole("button", { name: "Tentar de novo" });
+    available = true;
+    await user.click(retry);
+
+    expect(
+      await screen.findByRole("heading", { level: 1, name: "Promoções em Cidade Teste" }),
+    ).toBeInTheDocument();
   });
 
   it("says so when no promotion is valid today", async () => {

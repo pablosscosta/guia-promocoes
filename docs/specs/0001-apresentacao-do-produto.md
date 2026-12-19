@@ -1,6 +1,6 @@
 # Spec 0001: Apresentação do produto
 
-- **Status:** aprovada
+- **Status:** implementada
 - **Item do roadmap:** Apresentação do produto (avaliação de design de 18/12/2026)
 
 ## Objetivo
@@ -54,14 +54,14 @@ Sem mudança na API. Telas afetadas: cards de promoção, página do estabelecim
 
 ## Critérios de aceite
 
-- [ ] Card de promoção sem espaço reservado de imagem; página do estabelecimento com faixa baixa.
-- [ ] Selo "-21%" com texto acessível quando há os dois preços e desconto ≥ 1%; ausente nos outros casos.
-- [ ] Tela de erro da configuração com cabeçalho e nome do produto, explicação e retentativa automática por ~2 min antes de aparecer.
-- [ ] Em 360 px, ícone, nome e "Menu" numa linha, sem rolagem horizontal.
-- [ ] `index.html` com `og:title`, `og:description`, `og:image` (1200×630) e a frase do guia de marca.
-- [ ] Ícone de etiqueta ao lado do nome no cabeçalho.
-- [ ] Dias seguidos (3+) como intervalo ("seg. a sex.").
-- [ ] **Não muda:** filtros, painel do lojista, formatação por `Intl`, 4xx sem retentativa, outras consultas com 2 tentativas, cobertura ≥ 70%.
+- [x] Card de promoção sem espaço reservado de imagem; página do estabelecimento com faixa baixa.
+- [x] Selo "-21%" com texto acessível quando há os dois preços e desconto ≥ 1%; ausente nos outros casos.
+- [x] Tela de erro da configuração com cabeçalho e nome do produto, explicação e retentativa automática por ~2 min antes de aparecer.
+- [x] Em 360 px, ícone, nome e "Menu" numa linha, sem rolagem horizontal.
+- [x] `index.html` com `og:title`, `og:description`, `og:image` (1200×630) e a frase do guia de marca.
+- [x] Ícone de etiqueta ao lado do nome no cabeçalho.
+- [x] Dias seguidos (3+) como intervalo ("seg. a sex.").
+- [x] **Não muda:** filtros, painel do lojista, formatação por `Intl`, 4xx sem retentativa, outras consultas com 2 tentativas, cobertura ≥ 70%.
 
 ## Entrega em dois PRs
 

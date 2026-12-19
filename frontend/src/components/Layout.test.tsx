@@ -22,4 +22,13 @@ describe("Layout", () => {
     ).toBeVisible();
     expect(scrollTo).toHaveBeenCalledWith(0, 0);
   });
+
+  it("shows the brand mark next to the site name, which links home", async () => {
+    renderApp("/promocoes");
+
+    const home = await screen.findByRole("link", { name: "Promoções de Teste - Cidade Teste" });
+
+    expect(home).toHaveAttribute("href", "/");
+    expect(home.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
+  });
 });

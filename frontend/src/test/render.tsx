@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { createMemoryRouter, RouterProvider } from "react-router";
 
 import { AppProviders } from "../AppProviders";
+import { queryKeys } from "../api/queries";
 import { tokens } from "../auth/tokens";
 import { createQueryClient } from "../queryClient";
 import { routes } from "../routes";
@@ -20,6 +21,7 @@ export function renderApp(path: string, { loggedIn = false }: RenderAppOptions =
   const router = createMemoryRouter(routes, { initialEntries: [path] });
   const client = createQueryClient();
   client.setDefaultOptions({ queries: { retry: false } });
+  client.setQueryDefaults(queryKeys.region, { retry: false });
 
   const user = userEvent.setup();
   const view = render(
