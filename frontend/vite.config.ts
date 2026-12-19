@@ -2,6 +2,10 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
 
+// index.html uses it for the absolute og:image link previews need. Without it (local
+// development, tests) the image path stays relative.
+process.env.VITE_SITE_URL = (process.env.VITE_SITE_URL ?? "").replace(/\/+$/, "");
+
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   test: {

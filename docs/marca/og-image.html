@@ -1,0 +1,81 @@
+<!doctype html>
+<!--
+  Source of frontend/public/og-image.png, the 1200×630 link preview (Open Graph).
+  Regenerate with the command in docs/marca.md after changing it.
+-->
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+      body {
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 36px;
+        padding: 0 96px;
+        background: #fafaf9;
+        border-left: 28px solid #0f766e;
+        color: #1c1917;
+        font-family: ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+      }
+      .brand svg {
+        width: 132px;
+        height: 132px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 84px;
+        font-weight: 700;
+        color: #0f766e;
+        letter-spacing: -1px;
+      }
+      p {
+        margin: 0;
+        max-width: 960px;
+        font-size: 38px;
+        line-height: 1.35;
+        color: #57534e;
+      }
+      .tag {
+        align-self: flex-start;
+        padding: 10px 24px;
+        border-radius: 999px;
+        background: #f59e0b;
+        color: #1c1917;
+        font-size: 28px;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="brand">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+        <rect width="32" height="32" rx="8" fill="#0f766e" />
+        <path
+          d="M9 9h8.6l6.4 6.4-8.6 8.6L9 17.6z"
+          fill="none"
+          stroke="#fff"
+          stroke-width="2.4"
+          stroke-linejoin="round"
+        />
+        <circle cx="13.5" cy="13.5" r="1.8" fill="#fff" />
+      </svg>
+      <h1>Guia de Promoções</h1>
+    </div>
+    <p>Estabelecimentos publicam suas ofertas e o público encontra o que vale hoje, perto de casa.</p>
+    <span class="tag">Template open source · a cidade é configuração</span>
+  </body>
+</html>

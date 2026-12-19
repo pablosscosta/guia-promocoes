@@ -59,6 +59,9 @@ services:
         value: "24"
       - key: VITE_API_URL
         value: https://guia-promocoes-api.onrender.com/api
+      # Absolute address of this site, for the link preview image (og:image).
+      - key: VITE_SITE_URL
+        value: https://guia-promocoes-web.onrender.com
     routes:
       # Single-page app: every path is served by index.html and resolved by React Router.
       - type: rewrite
